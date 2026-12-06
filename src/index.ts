@@ -263,3 +263,5 @@ export { ForcedPasswordChangeForm } from "./components/ForcedPasswordChangeForm"
 export type { ForcedPasswordChangeFormProps } from "./components/ForcedPasswordChangeForm";
 export { PasswordRecoveryForm } from "./components/PasswordRecoveryForm";
 export type { PasswordRecoveryFormProps } from "./components/PasswordRecoveryForm";
+export { CardForm, formatCardNumber, formatExpiry, luhnValid, cardBrand } from "./components/CardForm";
+export type { CardFormProps, CardValues, CardField } from "./components/CardForm";

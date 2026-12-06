@@ -102,3 +102,19 @@ test.describe("PasswordRecoveryForm", () => {
     await expect(s.locator(".cbb-alert").first()).toBeVisible();
   });
 });
+
+test.describe("CardForm", () => {
+  test("zamčená pole nejdou měnit, jméno ano, platba projde", async ({ page }) => {
+    const s = await open(page, "cardform");
+    await expect(s.getByLabel(/Číslo karty/)).toHaveAttribute("readonly", "");
+    await s.getByLabel(/Číslo karty/).click();
+    await page.keyboard.type("1");
+    await expect(s.getByLabel(/Číslo karty/)).toHaveValue("4242 4242 4242 4242");
+    await s.getByLabel("Jméno na kartě").fill("");
+    await s.getByRole("button", { name: /Zaplatit/ }).click();
+    await expect(s.getByText("Zadej jméno na kartě.")).toBeVisible();
+    await s.getByLabel("Jméno na kartě").fill("Jana Nováková");
+    await s.getByRole("button", { name: /Zaplatit/ }).click();
+    await expect(s.getByText(/Ukázková platba přijata \(karta •••• 4242\)/)).toBeVisible();
+  });
+});

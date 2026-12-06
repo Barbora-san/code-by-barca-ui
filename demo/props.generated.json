@@ -7186,6 +7186,94 @@
     "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
    }
   ],
+  "CardFormProps": [
+   {
+    "name": "defaultValues",
+    "type": "Partial<CardValues>",
+    "required": false,
+    "doc": "Předvyplněné hodnoty (například testovací karta v ukázce)."
+   },
+   {
+    "name": "lockedFields",
+    "type": "(keyof CardValues)[]",
+    "required": false,
+    "doc": "Pole, která uživatel nemůže měnit (zamčená). Hodnota se přesto odešle."
+   },
+   {
+    "name": "onSubmit",
+    "type": "(values: CardValues) => void | Promise<void>",
+    "required": true,
+    "doc": "Zavolá se s hodnotami po úspěšné kontrole. Vyhozená chyba se zobrazí ve formuláři. Číslo karty zůstává jen v paměti formuláře."
+   },
+   {
+    "name": "validateLuhn",
+    "type": "boolean",
+    "required": false,
+    "doc": "Kontrolovat číslo karty Luhnovým algoritmem (výchozí ano; testovací karty ho splňují)."
+   },
+   {
+    "name": "hideName",
+    "type": "boolean",
+    "required": false,
+    "doc": "Skrýt pole „jméno na kartě“."
+   },
+   {
+    "name": "demo",
+    "type": "boolean",
+    "required": false,
+    "doc": "Ukázka bez skutečných plateb: zobrazí upozornění, že se nic nestrhává. Výchozí `true`."
+   },
+   {
+    "name": "demoNotice",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Vlastní text upozornění pro demo režim."
+   },
+   {
+    "name": "submitLabel",
+    "type": "ReactNode",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "doc": "Zakáže prvek (nejde ho použít, je ztlumený)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "CardValues": [
+   {
+    "name": "number",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `name` pro odeslání ve formuláři."
+   },
+   {
+    "name": "expiry",
+    "type": "string",
+    "required": true,
+    "doc": "Platnost ve tvaru `MM/RR`."
+   },
+   {
+    "name": "cvc",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -7677,6 +7765,13 @@
    "minLength": "12",
    "maxLength": "128",
    "showStrength": "true"
+  },
+  "CardForm": {
+   "lockedFields": "[]",
+   "validateLuhn": "true",
+   "hideName": "false",
+   "demo": "true",
+   "submitLabel": "\"Zaplatit\""
   }
  }
 }

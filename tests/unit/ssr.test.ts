@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   Button, Spinner, ThemeToggle, MarkdownView, MarkdownEditor, TableEditor, NumberInput, PasswordInput,
   Rating, MultiSelect, Badge, getThemeInitScript, MusicPlayerProvider, MiniPlayer, FullscreenPlayer, PlayerQueue,
-  PasswordStrength, ConfirmWithPassword, EditConflictNotice, LoginForm, ForcedPasswordChangeForm, PasswordRecoveryForm,
+  PasswordStrength, ConfirmWithPassword, EditConflictNotice, LoginForm, ForcedPasswordChangeForm, PasswordRecoveryForm, CardForm,
 } from "../../src";
 
 /**
@@ -24,6 +24,7 @@ describe("vykreslení na serveru (bez window / document)", () => {
     ["EditConflictNotice (412)", () => renderToString(h(EditConflictNotice, { status: 412 })), "cbb-"],
     ["LoginForm", () => renderToString(h(LoginForm, { onPasswordLogin: async () => ({}), onSuccess: () => {} })), "cbb-auth"],
     ["ForcedPasswordChangeForm", () => renderToString(h(ForcedPasswordChangeForm, { onChangePassword: async () => ({}), onSuccess: () => {} })), "cbb-pwstrength"],
+    ["CardForm", () => renderToString(h(CardForm, { onSubmit: () => {} })), "cbb-cardform"],
     ["PasswordRecoveryForm", () => renderToString(h(PasswordRecoveryForm, { onRequest: async () => {}, onComplete: async () => ({}), onSuccess: () => {} })), "cbb-auth"],
     ["Button", () => renderToString(h(Button, null, "Ahoj")), "cbb-btn"],
     ["Badge", () => renderToString(h(Badge, null, "x")), "cbb-badge"],

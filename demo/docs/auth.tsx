@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Alert, Button, ConfirmWithPassword, EditConflictNotice, ForcedPasswordChangeForm, LoginForm, PasswordInput,
-  PasswordRecoveryForm, PasswordStrength,
+  PasswordRecoveryForm, PasswordStrength, CardForm,
 } from "../../src";
 import { Col } from "../ui";
 import type { Doc } from "./types";
@@ -122,6 +122,21 @@ function RecoveryDemo() {
   );
 }
 
+function CardDemo() {
+  const [done, setDone] = useState("");
+  return (
+    <Col gap={12}>
+      {done && <Alert variant="success" description={done} />}
+      <CardForm
+        defaultValues={{ number: "4242424242424242", name: "Testovací Uživatel", expiry: "12/34", cvc: "123" }}
+        lockedFields={["number", "expiry", "cvc"]}
+        onSubmit={async (v) => { await wait(); setDone(`Ukázková platba přijata (karta •••• ${v.number.slice(-4)}).`); }}
+        submitLabel="Zaplatit (demo)"
+      />
+    </Col>
+  );
+}
+
 export const AUTH_DOCS: Doc[] = [
   {
     id: "passwordstrength", name: "PasswordStrength",
@@ -196,6 +211,19 @@ const { valid, score, failed } = passwordStrength(pw);`,
   onRequest={({ identifier }) => api.requestReset(identifier)}
   onComplete={({ token, newPassword }) => api.completeReset(token, newPassword)}
   onSuccess={() => router.push("/login")}
+/>`,
+  },
+  {
+    id: "cardform", name: "CardForm",
+    desc: <>Formulář platební karty (číslo, jméno, platnost, CVC) s formátováním, kontrolou Luhnovým algoritmem a platnosti. Pole jde předvyplnit a zamknout přes <code>lockedFields</code> (zamčená pole se odešlou beze změny). Určený pro ukázkové platby; skutečné karty patří do polí poskytovatele plateb, ne do vlastního formuláře.</>,
+    props: ["CardForm"],
+    preview: <CardDemo />,
+    block: true,
+    code: `<CardForm
+  defaultValues={{ number: "4242424242424242", name: "Testovací Uživatel", expiry: "12/34", cvc: "123" }}
+  lockedFields={["number", "expiry", "cvc"]}   // uživatel smí měnit jen jméno
+  onSubmit={async (card) => api.demoPay(card)}
+  submitLabel="Zaplatit (demo)"
 />`,
   },
 ];
