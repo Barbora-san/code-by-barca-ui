@@ -6722,6 +6722,470 @@
     "doc": ""
    }
   ],
+  "PasswordStrengthProps": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "doc": "Posuzované heslo."
+   },
+   {
+    "name": "rules",
+    "type": "PasswordRule[]",
+    "required": false,
+    "doc": "Vlastní pravidla místo výchozích (musí odpovídat tomu, co hlídá server)."
+   },
+   {
+    "name": "showMeter",
+    "type": "boolean",
+    "required": false,
+    "doc": "Zobrazí barevný ukazatel síly (výchozí zapnuto)."
+   },
+   {
+    "name": "showRules",
+    "type": "boolean",
+    "required": false,
+    "doc": "Zobrazí seznam pravidel (výchozí zapnuto)."
+   },
+   {
+    "name": "labels",
+    "type": "readonly [string, string, string, string]",
+    "required": false,
+    "doc": "Popisky stupňů 1–4."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   },
+   {
+    "name": "minLength",
+    "type": "number",
+    "required": false,
+    "doc": "Nejmenší počet znaků (výchozí 12)."
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "doc": "Největší počet znaků (výchozí 128)."
+   }
+  ],
+  "PasswordStrengthResult": [
+   {
+    "name": "valid",
+    "type": "boolean",
+    "required": true,
+    "doc": "`true`, pokud heslo splňuje všechna povinná pravidla."
+   },
+   {
+    "name": "score",
+    "type": "0 | 2 | 3 | 4 | 1",
+    "required": true,
+    "doc": "Odhad 0–4 (0 = prázdné / nepřijatelné, 4 = velmi dobré). Je to jen nápověda, rozhoduje server."
+   },
+   {
+    "name": "failed",
+    "type": "string[]",
+    "required": true,
+    "doc": "Identifikátory nesplněných pravidel."
+   }
+  ],
+  "PasswordStrengthOptions": [
+   {
+    "name": "minLength",
+    "type": "number",
+    "required": false,
+    "doc": "Nejmenší počet znaků (výchozí 12)."
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "doc": "Největší počet znaků (výchozí 128)."
+   }
+  ],
+  "PasswordRule": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Stabilní identifikátor pravidla."
+   },
+   {
+    "name": "label",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Text v seznamu pravidel."
+   },
+   {
+    "name": "test",
+    "type": "(password: string) => boolean",
+    "required": true,
+    "doc": "Vrátí `true`, pokud heslo pravidlo splňuje."
+   }
+  ],
+  "ConfirmWithPasswordProps": [
+   {
+    "name": "open",
+    "type": "boolean",
+    "required": true,
+    "doc": "Zda je okno otevřené."
+   },
+   {
+    "name": "onClose",
+    "type": "() => void",
+    "required": true,
+    "doc": "Zavolá se při zavření (Zrušit, Esc) i po úspěšném potvrzení."
+   },
+   {
+    "name": "onConfirm",
+    "type": "(password: string) => unknown | Promise<unknown>",
+    "required": true,
+    "doc": "Provede citlivou akci s heslem. Když vyhodí chybu, okno zůstane otevřené a zobrazí její `message`.\nHeslo se po zavření okna z paměti komponenty maže."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis okna."
+   },
+   {
+    "name": "description",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Vysvětlení, co se stane."
+   },
+   {
+    "name": "confirmLabel",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text potvrzovacího tlačítka."
+   },
+   {
+    "name": "cancelLabel",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text tlačítka Zrušit."
+   },
+   {
+    "name": "passwordLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Popisek pole."
+   },
+   {
+    "name": "variant",
+    "type": "\"primary\" | \"destructive\"",
+    "required": false,
+    "doc": "`destructive` pro mazání a podobné nevratné akce."
+   },
+   {
+    "name": "fallbackError",
+    "type": "string",
+    "required": false,
+    "doc": "Text chyby, když akce selže bez vlastní zprávy."
+   }
+  ],
+  "EditConflictNoticeProps": [
+   {
+    "name": "status",
+    "type": "null | number",
+    "required": false,
+    "doc": "Řízený režim: stav odpovědi serveru (412 = záznam se mezitím změnil, 428 = chybí kontrola verze); `null` lištu skryje."
+   },
+   {
+    "name": "eventName",
+    "type": "string",
+    "required": false,
+    "doc": "Neřízený režim: název události na `window`, jejíž `detail.status` lištu zobrazí (aplikace ji vyšle při 412/428)."
+   },
+   {
+    "name": "texts",
+    "type": "Partial<Record<number, ReactNode>>",
+    "required": false,
+    "doc": "Vlastní texty podle stavu."
+   },
+   {
+    "name": "reloadLabel",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text tlačítka (výchozí „Načíst znovu“)."
+   },
+   {
+    "name": "onReload",
+    "type": "() => void",
+    "required": false,
+    "doc": "Co se stane po kliknutí na tlačítko (výchozí `window.location.reload()`)."
+   },
+   {
+    "name": "onDismiss",
+    "type": "() => void",
+    "required": false,
+    "doc": "Zavolá se po zavření lišty."
+   }
+  ],
+  "LoginFormProps": [
+   {
+    "name": "onPasswordLogin",
+    "type": "(credentials: { username: string; password: string; }) => Promise<unknown> | unknown",
+    "required": true,
+    "doc": "Přihlášení heslem. Vrať hotovou relaci, nebo `{ mfa_required: true, mfa_token, methods }`."
+   },
+   {
+    "name": "onPasskeyLogin",
+    "type": "(args: { mfaToken: string; }) => Promise<unknown> | unknown",
+    "required": false,
+    "doc": "Passkey jako druhý faktor (WebAuthn řeší aplikace). Vrať hotovou relaci."
+   },
+   {
+    "name": "onTotpLogin",
+    "type": "(args: { mfaToken: string; code: string; }) => Promise<unknown> | unknown",
+    "required": false,
+    "doc": "Šestimístný kód z ověřovací aplikace. Vrať hotovou relaci."
+   },
+   {
+    "name": "onRecoveryCodeLogin",
+    "type": "(args: { mfaToken: string; code: string; }) => Promise<unknown> | unknown",
+    "required": false,
+    "doc": "Jednorázový záložní kód. Vrať hotovou relaci."
+   },
+   {
+    "name": "onSuccess",
+    "type": "(session: unknown) => Promise<void> | void",
+    "required": true,
+    "doc": "Zavolá se s hotovou relací; aplikace uloží token a přesměruje."
+   },
+   {
+    "name": "onPasswordRecovery",
+    "type": "() => void",
+    "required": false,
+    "doc": "Když je zadáno, zobrazí se odkaz „Zapomenuté heslo?“."
+   },
+   {
+    "name": "onBack",
+    "type": "() => void",
+    "required": false,
+    "doc": "Když je zadáno, zobrazí se tlačítko „Zpět“."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "description",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Doplňující popis pod nadpisem."
+   },
+   {
+    "name": "usernameLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "passwordLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "recoveryLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "totpLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "MfaRequired": [
+   {
+    "name": "mfa_required",
+    "type": "true",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "mfa_token",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "username",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "methods",
+    "type": "MfaMethod[]",
+    "required": true,
+    "doc": ""
+   }
+  ],
+  "ForcedPasswordChangeFormProps": [
+   {
+    "name": "onChangePassword",
+    "type": "(values: { currentPassword: string; newPassword: string; }) => Promise<unknown> | unknown",
+    "required": true,
+    "doc": "Provede změnu na serveru. Vrať neprázdnou hodnotu při úspěchu, při chybě vyhoď výjimku."
+   },
+   {
+    "name": "onSuccess",
+    "type": "(result: unknown) => Promise<void> | void",
+    "required": true,
+    "doc": "Zavolá se po úspěšné změně."
+   },
+   {
+    "name": "onBack",
+    "type": "() => void",
+    "required": false,
+    "doc": "Když je zadáno, zobrazí se tlačítko „Zpět“."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "description",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Doplňující popis pod nadpisem."
+   },
+   {
+    "name": "currentPasswordLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "newPasswordLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "minLength",
+    "type": "number",
+    "required": false,
+    "doc": "Nejmenší délka hesla (výchozí 12, musí odpovídat serveru)."
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "doc": "Největší délka hesla (výchozí 128)."
+   },
+   {
+    "name": "showStrength",
+    "type": "boolean",
+    "required": false,
+    "doc": "Ukazatel síly a pravidel pod novým heslem (výchozí zapnuto)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "PasswordRecoveryFormProps": [
+   {
+    "name": "token",
+    "type": "string",
+    "required": false,
+    "doc": "Jednorázový token z odkazu v e-mailu. Aplikace ho přečte z adresy, odstraní z historie a předá sem; komponenta adresu nečte. Bez tokenu je to formulář „požádat o odkaz“."
+   },
+   {
+    "name": "question",
+    "type": "string",
+    "required": false,
+    "doc": "Doplňková bezpečnostní otázka (když ji účet má)."
+   },
+   {
+    "name": "onRequest",
+    "type": "(args: { identifier: string; }) => Promise<{ message?: string; } | void> | { message?: string; } | void",
+    "required": false,
+    "doc": "Požádá server o odkaz. Odpověď je pro uživatele vždy stejná, ať účet existuje, nebo ne."
+   },
+   {
+    "name": "onComplete",
+    "type": "(args: { token: string; newPassword: string; securityAnswer: string | null; }) => Promise<{ message?: string; } | null | undefined> | { message?: string; } | null | undefined",
+    "required": false,
+    "doc": "Dokončí obnovení s novým heslem. Vrať neprázdnou hodnotu při úspěchu."
+   },
+   {
+    "name": "onSuccess",
+    "type": "(result: unknown) => Promise<void> | void",
+    "required": false,
+    "doc": "Zavolá se po úspěšném obnovení."
+   },
+   {
+    "name": "onBack",
+    "type": "() => void",
+    "required": false,
+    "doc": "Když je zadáno, zobrazí se tlačítko „Zpět“."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "identifierLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "genericRequestMessage",
+    "type": "string",
+    "required": false,
+    "doc": "Obecná odpověď po žádosti o odkaz (neprozrazuje, zda účet existuje)."
+   },
+   {
+    "name": "minLength",
+    "type": "number",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "showStrength",
+    "type": "boolean",
+    "required": false,
+    "doc": "Ukazatel síly a pravidel pod novým heslem (výchozí zapnuto)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -7167,6 +7631,52 @@
   "PlayerSeek": {
    "variant": "\"line\"",
    "seed": "\"\""
+  },
+  "PasswordStrength": {
+   "showMeter": "true",
+   "showRules": "true"
+  },
+  "createPasswordRules": {
+   "minLength": "12",
+   "maxLength": "128"
+  },
+  "ConfirmWithPassword": {
+   "title": "\"Potvrď heslem\"",
+   "confirmLabel": "\"Potvrdit\"",
+   "cancelLabel": "\"Zrušit\"",
+   "passwordLabel": "\"Heslo\"",
+   "variant": "\"primary\"",
+   "fallbackError": "\"Akci se nepodařilo provést.\""
+  },
+  "EditConflictNotice": {
+   "reloadLabel": "\"Načíst znovu\""
+  },
+  "LoginForm": {
+   "title": "\"Přihlášení\"",
+   "description": "\"Přihlas se ke svému účtu.\"",
+   "usernameLabel": "\"Uživatelské jméno nebo e-mail\"",
+   "passwordLabel": "\"Heslo\"",
+   "recoveryLabel": "\"Jednorázový záložní kód\"",
+   "totpLabel": "\"Šestimístný ověřovací kód\""
+  },
+  "ForcedPasswordChangeForm": {
+   "title": "\"Změna hesla je nutná\"",
+   "description": "\"Před pokračováním si nastav vlastní heslo.\"",
+   "currentPasswordLabel": "\"Současné heslo\"",
+   "newPasswordLabel": "\"Nové heslo\"",
+   "minLength": "12",
+   "maxLength": "128",
+   "showStrength": "true"
+  },
+  "PasswordRecoveryForm": {
+   "token": "\"\"",
+   "question": "\"\"",
+   "title": "\"Obnovení hesla\"",
+   "identifierLabel": "\"Uživatelské jméno nebo e-mail\"",
+   "genericRequestMessage": "\"Pokud účet existuje a má ověřený e-mail, pošleme instrukce.\"",
+   "minLength": "12",
+   "maxLength": "128",
+   "showStrength": "true"
   }
  }
 }

@@ -12,6 +12,7 @@ import { BASIC2_DOCS } from "./basics2";
 import { THEME_DOCS } from "./theme";
 import { EDITOR_DOCS } from "./editors";
 import { PLAYER_DOCS } from "./player";
+import { AUTH_DOCS } from "./auth";
 import type { Category, Doc } from "./types";
 
 // Všechny bloky na jednom místě; nové (DATE_DOCS) přepíšou starší se stejným id.
@@ -24,6 +25,7 @@ for (const d of BASIC2_DOCS) ALL.set(d.id, d);
 for (const d of THEME_DOCS) ALL.set(d.id, d);
 for (const d of EDITOR_DOCS) ALL.set(d.id, d);
 for (const d of PLAYER_DOCS) ALL.set(d.id, d);
+for (const d of AUTH_DOCS) ALL.set(d.id, d);
 
 /** Pořadí a rozřazení do kategorií – jediné místo, které se upravuje. */
 const LAYOUT: { id: string; title: string; ids: string[] }[] = [
@@ -37,6 +39,7 @@ const LAYOUT: { id: string; title: string; ids: string[] }[] = [
   { id: "navigace", title: "Navigace", ids: ["navbar", "sidebar", "menubar", "tabs", "breadcrumb", "pagination", "stepper"] },
   { id: "layout", title: "Layout a rozbalování", ids: ["accordion", "collapsible", "resizable", "scrollarea"] },
   { id: "efekty", title: "Efekty a interaktivní prvky", ids: ["flipcard", "tiltcard", "beforeafter", "folder", "wallet3d", "floatinginput", "marquee", "audiovisualizer"] },
+  { id: "bezpecnost", title: "Přihlášení a bezpečnost", ids: ["loginform", "forcedpasswordchangeform", "passwordrecoveryform", "passwordstrength", "confirmwithpassword", "editconflictnotice"] },
   { id: "hudba", title: "Hudba", ids: ["musicplayer", "miniplayer", "fullscreenplayer", "playerqueue", "musicplayerprovider", "usemusicplayer"] },
   { id: "hooky", title: "Hooky a utility", ids: ["usescrollreveal", "useescape", "uselockbodyscroll", "usetheme", "usehotkey", "usedebounce", "usemediaquery", "uselocalstorage", "usecopytoclipboard", "usedisclosure", "usefocustrap", "floating", "cbbprovider", "cn"] },
 ];

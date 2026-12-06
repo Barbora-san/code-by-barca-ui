@@ -95,6 +95,11 @@ komponenty knihovny.
 Testy přehrávače ověřují také chování při absenci skladby a serverové
 vykreslení fullscreen přehrávače.
 
+### `tests/unit/passwordStrength.test.ts` --- síla hesla
+
+Ověřuje pravidla (délka, mezery na okrajích, nulový znak, maximum), rozsah skóre 0–4 a vlastní nastavení délky.
+Skóre je jen nápověda pro uživatele; o platnosti hesla rozhoduje server.
+
 ### `tests/unit/playerQueue.test.ts` --- fronta přehrávače
 
 Testy ověřují logiku fronty oddělenou od Reactu a zvukového výstupu:
@@ -165,6 +170,11 @@ schránky.
 Vložení ze schránky se simuluje událostí `paste` s `DataTransfer`; test
 tak ověřuje zpracování vložených dat bez závislosti na skutečné
 systémové schránce.
+
+### `tests/e2e/auth.spec.ts` --- přihlášení a bezpečnost
+
+Prochází demo: ukazatel síly při psaní, okno `ConfirmWithPassword` (špatné heslo = chyba a okno zůstane; správné zavře; Escape a vymazání hesla),
+`EditConflictNotice`, `LoginForm` včetně druhého faktoru, neshodu hesel ve `ForcedPasswordChangeForm` a vždy stejnou odpověď v `PasswordRecoveryForm`.
 
 ### `tests/e2e/player.spec.ts` --- přehrávač
 

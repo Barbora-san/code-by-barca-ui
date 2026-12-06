@@ -4,6 +4,11 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 
 ## [Nevydáno]
 
+### Přidáno
+- **Přihlášení a bezpečnost:** `LoginForm` (heslo a druhý faktor: passkey, kód z aplikace, záložní kód), `ForcedPasswordChangeForm`, `PasswordRecoveryForm`, `PasswordStrength` (+ čisté funkce `passwordStrength`, `createPasswordRules`), `ConfirmWithPassword` (okno „zadej znovu heslo“ pro citlivé akce) a `EditConflictNotice` (lišta při konfliktu verzí 412 / 428). Formuláře nesíťují, neukládají tokeny ani nepřesměrovávají: vše řeší aplikace přes callbacky. Pravidla hesla (12–128 znaků, bez mezer na okrajích) odpovídají backendové utilitě `passwords`; rozhoduje vždy server.
+- Demo sekce „Přihlášení a bezpečnost“, jednotkové testy (`passwordStrength`, vykreslení na serveru) a e2e testy (`auth.spec.ts`).
+- Záměrně chybí `TotpQr` (QR kód pro nastavení aplikace s kódy): vyžaduje generátor QR, což by porušilo „žádné závislosti“.
+
 ### Opraveno
 - **Přebarvení akcentu:** průsvitné odstíny žluté byly v `styles.css` napevno (například okraj tlačítka `outline`, záře, fokus, rozsahy v kalendáři), takže po změně `--cbb-accent` zůstávaly nažloutlé. Nově se všechny odvozují z `--cbb-accent` (`color-mix`). Výchozí vzhled se prakticky nemění (porovnáno po pixelech: liší se jen několik jednopixelových linek o odstín). Vyžaduje prohlížeč s podporou `color-mix` (Chrome 111, Safari 16.2, Firefox 113; knihovna už `:has` používala).
 
