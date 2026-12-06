@@ -7274,6 +7274,246 @@
     "doc": ""
    }
   ],
+  "SkipLinkProps": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": false,
+    "doc": "Kotva cíle, výchozí `#main-content`; prvek s tímto `id` musí na stránce být."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Obsah komponenty."
+   }
+  ],
+  "LanguageToggleProps": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "doc": "Právě aktivní jazyk (např. `cs`)."
+   },
+   {
+    "name": "languages",
+    "type": "string[]",
+    "required": true,
+    "doc": "Dostupné jazyky; při jednom nebo žádném se přepínač neukáže."
+   },
+   {
+    "name": "onChange",
+    "type": "(next: string) => void",
+    "required": true,
+    "doc": "Dostane jazyk, na který se přepíná (další v pořadí)."
+   }
+  ],
+  "LocalizedInputProps": [
+   {
+    "name": "value",
+    "type": "null | LocalizedValue",
+    "required": false,
+    "doc": "Překlady podle jazyka."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: LocalizedValue) => void",
+    "required": true,
+    "doc": "Dostane celý objekt s upraveným aktuálním jazykem."
+   },
+   {
+    "name": "lang",
+    "type": "string",
+    "required": true,
+    "doc": "Jazyk, který se právě edituje."
+   },
+   {
+    "name": "defaultLang",
+    "type": "string",
+    "required": true,
+    "doc": "Výchozí jazyk (zobrazí se návštěvníkovi, když chybí překlad)."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "doc": "Popisek / text."
+   },
+   {
+    "name": "hint",
+    "type": "string",
+    "required": false,
+    "doc": "Nápověda pod polem."
+   },
+   {
+    "name": "missingText",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "LocalizedTextareaProps": [
+   {
+    "name": "value",
+    "type": "null | LocalizedValue",
+    "required": false,
+    "doc": "Překlady podle jazyka."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: LocalizedValue) => void",
+    "required": true,
+    "doc": "Dostane celý objekt s upraveným aktuálním jazykem."
+   },
+   {
+    "name": "lang",
+    "type": "string",
+    "required": true,
+    "doc": "Jazyk, který se právě edituje."
+   },
+   {
+    "name": "defaultLang",
+    "type": "string",
+    "required": true,
+    "doc": "Výchozí jazyk (zobrazí se návštěvníkovi, když chybí překlad)."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "doc": "Popisek / text."
+   },
+   {
+    "name": "hint",
+    "type": "string",
+    "required": false,
+    "doc": "Nápověda pod polem."
+   },
+   {
+    "name": "missingText",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "NewsletterFormProps": [
+   {
+    "name": "onSubmit",
+    "type": "(data: NewsletterSubmission) => void | Promise<void>",
+    "required": true,
+    "doc": "Odešle přihlášení na server. Chyba (Error) se ukáže ve formuláři; po úspěchu se zobrazí zpráva o potvrzovacím e-mailu."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "lead",
+    "type": "ReactNode",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "nameLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "emailLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "submitLabel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "consentLabel",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text souhlasu (zaškrtávací pole je povinné)."
+   },
+   {
+    "name": "consentRequiredText",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "privacy",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Vysvětlení zpracování údajů pod formulářem (odkaz na zásady si doplní aplikace)."
+   },
+   {
+    "name": "doneText",
+    "type": "ReactNode",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "errorText",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "wakingText",
+    "type": "string",
+    "required": false,
+    "doc": "Text po `wakingAfterMs`, když server odpovídá pomalu (například se probouzí)."
+   },
+   {
+    "name": "wakingAfterMs",
+    "type": "number",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "timeoutMs",
+    "type": "number",
+    "required": false,
+    "doc": "Zrušení čekání po této době (výchozí 90 s)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "NewsletterSubmission": [
+   {
+    "name": "email",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `name` pro odeslání ve formuláři."
+   },
+   {
+    "name": "website",
+    "type": "string",
+    "required": true,
+    "doc": "Hodnota skrytého pole pro boty; aplikace ji má poslat serveru, který nechá přihlášení tiše selhat, pokud není prázdná."
+   },
+   {
+    "name": "consent",
+    "type": "true",
+    "required": true,
+    "doc": ""
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -7772,6 +8012,23 @@
    "hideName": "false",
    "demo": "true",
    "submitLabel": "\"Zaplatit\""
+  },
+  "SkipLink": {
+   "href": "\"#main-content\"",
+   "children": "\"Přeskočit na obsah\""
+  },
+  "NewsletterForm": {
+   "title": "\"Newsletter\"",
+   "nameLabel": "\"Jméno (nepovinné)\"",
+   "emailLabel": "\"Tvůj e-mail\"",
+   "submitLabel": "\"Přihlásit se\"",
+   "consentLabel": "\"Souhlasím se zasíláním newsletteru na tento e-mail. Souhlas mohu kdykoli odvolat odhlášením.\"",
+   "consentRequiredText": "\"Pro přihlášení zaškrtni souhlas.\"",
+   "doneText": "\"Hotovo! Poslali jsme ti e-mail, odběr potvrdíš kliknutím na tlačítko v něm.\"",
+   "errorText": "\"Přihlášení se nepovedlo. Zkus to prosím později.\"",
+   "wakingText": "\"Server se právě probouzí, může to trvat až minutu…\"",
+   "wakingAfterMs": "5000",
+   "timeoutMs": "90000"
   }
  }
 }

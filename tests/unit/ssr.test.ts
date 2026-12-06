@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   Button, Spinner, ThemeToggle, MarkdownView, MarkdownEditor, TableEditor, NumberInput, PasswordInput,
   Rating, MultiSelect, Badge, getThemeInitScript, MusicPlayerProvider, MiniPlayer, FullscreenPlayer, PlayerQueue,
-  PasswordStrength, ConfirmWithPassword, EditConflictNotice, LoginForm, ForcedPasswordChangeForm, PasswordRecoveryForm, CardForm,
+  PasswordStrength, ConfirmWithPassword, EditConflictNotice, LoginForm, ForcedPasswordChangeForm, PasswordRecoveryForm, CardForm, SkipLink, LanguageToggle, LocalizedInput, NewsletterForm,
 } from "../../src";
 
 /**
@@ -24,6 +24,11 @@ describe("vykreslení na serveru (bez window / document)", () => {
     ["EditConflictNotice (412)", () => renderToString(h(EditConflictNotice, { status: 412 })), "cbb-"],
     ["LoginForm", () => renderToString(h(LoginForm, { onPasswordLogin: async () => ({}), onSuccess: () => {} })), "cbb-auth"],
     ["ForcedPasswordChangeForm", () => renderToString(h(ForcedPasswordChangeForm, { onChangePassword: async () => ({}), onSuccess: () => {} })), "cbb-pwstrength"],
+    ["SkipLink", () => renderToString(h(SkipLink, null)), "cbb-skiplink"],
+    ["LanguageToggle", () => renderToString(h(LanguageToggle, { value: "cs", languages: ["cs", "en"], onChange: () => {} })), "CS"],
+    ["LanguageToggle (jeden jazyk)", () => renderToString(h(LanguageToggle, { value: "cs", languages: ["cs"], onChange: () => {} })), ""],
+    ["LocalizedInput", () => renderToString(h(LocalizedInput, { value: { cs: "a" }, lang: "cs", defaultLang: "cs", onChange: () => {} })), "value=\"a\""],
+    ["NewsletterForm", () => renderToString(h(NewsletterForm, { onSubmit: () => {} })), "cbb-newsletter"],
     ["CardForm", () => renderToString(h(CardForm, { onSubmit: () => {} })), "cbb-cardform"],
     ["PasswordRecoveryForm", () => renderToString(h(PasswordRecoveryForm, { onRequest: async () => {}, onComplete: async () => ({}), onSuccess: () => {} })), "cbb-auth"],
     ["Button", () => renderToString(h(Button, null, "Ahoj")), "cbb-btn"],

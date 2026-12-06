@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   Alert, Button, ConfirmWithPassword, EditConflictNotice, ForcedPasswordChangeForm, LoginForm, PasswordInput,
   PasswordRecoveryForm, PasswordStrength, CardForm,
+  SkipLink, LanguageToggle, LocalizedInput, LocalizedTextarea, NewsletterForm, type LocalizedValue,
 } from "../../src";
 import { Col } from "../ui";
 import type { Doc } from "./types";
@@ -137,6 +138,39 @@ function CardDemo() {
   );
 }
 
+function LangDemo() {
+  const [lang, setLang] = useState("cs");
+  const [title, setTitle] = useState<LocalizedValue>({ cs: "Ahoj světe" });
+  const [text, setText] = useState<LocalizedValue>({ cs: "Delší popis." });
+  return (
+    <Col gap={12}>
+      <LanguageToggle value={lang} languages={["cs", "en"]} onChange={setLang} />
+      <LocalizedInput label={`Nadpis (${lang})`} lang={lang} defaultLang="cs" value={title} onChange={setTitle} />
+      <LocalizedTextarea label={`Popis (${lang})`} lang={lang} defaultLang="cs" value={text} onChange={setText} />
+      <pre style={{ margin: 0, fontSize: 12 }}>{JSON.stringify({ title, text }, null, 2)}</pre>
+    </Col>
+  );
+}
+
+function NewsletterDemo() {
+  return (
+    <NewsletterForm
+      lead="Jednou měsíčně výpis novinek. Odhlásit se jde kdykoli."
+      privacy="E-mail používám jen k zasílání newsletteru."
+      onSubmit={async (d) => { await wait(); if (d.email.startsWith("chyba")) throw new Error("Tento e-mail server odmítl (ukázka)."); }}
+    />
+  );
+}
+
+function SkipDemo() {
+  return (
+    <Col gap={8}>
+      <p style={{ margin: 0, fontSize: 13, color: "var(--cbb-text-muted)" }}>Klikni sem a stiskni Tab: odkaz se objeví vlevo nahoře.</p>
+      <div style={{ position: "relative", minHeight: 56 }}><SkipLink href="#skipdemo" /></div>
+    </Col>
+  );
+}
+
 export const AUTH_DOCS: Doc[] = [
   {
     id: "passwordstrength", name: "PasswordStrength",
@@ -224,6 +258,29 @@ const { valid, score, failed } = passwordStrength(pw);`,
   lockedFields={["number", "expiry", "cvc"]}   // uživatel smí měnit jen jméno
   onSubmit={async (card) => api.demoPay(card)}
   submitLabel="Zaplatit (demo)"
+/>`,
+  },
+  {
+    id: "skiplink", name: "SkipLink",
+    desc: "Odkaz „Přeskočit na obsah“ pro klávesnici. Je první na stránce a vidět je jen při fokusu; cíl (`#main-content`) musí na stránce existovat.",
+    props: ["SkipLink"], preview: <SkipDemo />,
+    code: `<SkipLink />            // v <body> jako první prvek
+<main id="main-content">…</main>`,
+  },
+  {
+    id: "languagetoggle", name: "LanguageToggle / LocalizedInput",
+    desc: <>Přepínač jazyka a pole pro přeložitelný text. <code>LocalizedInput</code> a <code>LocalizedTextarea</code> drží hodnotu jako <code>{`{ cs, en }`}</code>, edituje se jen aktivní jazyk a u chybějícího překladu upozorní, že se zobrazí výchozí jazyk.</>,
+    props: ["LanguageToggle", "LocalizedInput", "LocalizedTextarea"], preview: <LangDemo />, block: true,
+    code: `<LanguageToggle value={lang} languages={["cs", "en"]} onChange={setLang} />
+<LocalizedInput label="Nadpis" lang={lang} defaultLang="cs" value={title} onChange={setTitle} />`,
+  },
+  {
+    id: "newsletterform", name: "NewsletterForm",
+    desc: "Přihlášení k odběru s dvojitým potvrzením: povinný souhlas, skryté pole pro boty (honeypot) a hláška, když server odpovídá pomalu. Nesíťuje; odeslání řeší onSubmit (v ukázce e-mail začínající „chyba“ selže).",
+    props: ["NewsletterForm"], preview: <NewsletterDemo />, block: true,
+    code: `<NewsletterForm
+  onSubmit={({ email, name, website, consent }) => api.subscribe({ email, name, website, consent })}
+  privacy={<>Zásady: <a href="/GDPR">GDPR</a></>}
 />`,
   },
 ];

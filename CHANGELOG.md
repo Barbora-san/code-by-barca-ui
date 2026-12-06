@@ -7,6 +7,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 ### Přidáno
 - **Přihlášení a bezpečnost:** `LoginForm` (heslo a druhý faktor: passkey, kód z aplikace, záložní kód), `ForcedPasswordChangeForm`, `PasswordRecoveryForm`, `PasswordStrength` (+ čisté funkce `passwordStrength`, `createPasswordRules`), `ConfirmWithPassword` (okno „zadej znovu heslo“ pro citlivé akce) a `EditConflictNotice` (lišta při konfliktu verzí 412 / 428). Formuláře nesíťují, neukládají tokeny ani nepřesměrovávají: vše řeší aplikace přes callbacky. Pravidla hesla (12–128 znaků, bez mezer na okrajích) odpovídají backendové utilitě `passwords`; rozhoduje vždy server.
 - **`CardForm`** (+ `formatCardNumber`, `formatExpiry`, `luhnValid`, `cardBrand`): formulář platební karty s formátováním, kontrolou a zamykáním vybraných polí (`lockedFields`) a předvyplněním; určený pro ukázkové platby.
+- **Z Portfolia:** `SkipLink`, `LanguageToggle`, `LocalizedInput` / `LocalizedTextarea` (pole s překlady `{cs, en}`) a `NewsletterForm` (double opt-in, souhlas, honeypot, stav „server se probouzí“). Všechny bez závislosti na kontextech aplikace; jazyk, odeslání i texty se předávají přes props.
 - Demo sekce „Přihlášení a bezpečnost“, jednotkové testy (`passwordStrength`, vykreslení na serveru) a e2e testy (`auth.spec.ts`).
 - Záměrně chybí `TotpQr` (QR kód pro nastavení aplikace s kódy): vyžaduje generátor QR, což by porušilo „žádné závislosti“.
 

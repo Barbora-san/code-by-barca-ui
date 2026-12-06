@@ -118,3 +118,34 @@ test.describe("CardForm", () => {
     await expect(s.getByText(/Ukázková platba přijata \(karta •••• 4242\)/)).toBeVisible();
   });
 });
+
+test.describe("Portfolio komponenty", () => {
+  test("LanguageToggle přepne jazyk a LocalizedInput drží překlady zvlášť", async ({ page }) => {
+    const s = await open(page, "languagetoggle");
+    await s.getByLabel(/Nadpis \(cs\)/).fill("Ahoj");
+    await s.getByRole("button", { name: /Přepnout jazyk/ }).click();
+    await expect(s.getByLabel(/Nadpis \(en\)/)).toHaveValue("");
+    await expect(s.getByText(/Nepřeloženo/).first()).toBeVisible();
+    await s.getByLabel(/Nadpis \(en\)/).fill("Hello");
+    await expect(s.locator("pre", { hasText: '"title"' })).toContainText('"en": "Hello"');
+    await expect(s.locator("pre", { hasText: '"title"' })).toContainText('"cs": "Ahoj"');
+  });
+  test("NewsletterForm vyžaduje souhlas, chyba serveru se ukáže, úspěch skryje formulář", async ({ page }) => {
+    const s = await open(page, "newsletterform");
+    await s.getByLabel(/e-mail/i).first().fill("chyba@example.com");
+    await s.getByRole("button", { name: "Přihlásit se" }).click();
+    await expect(s.locator(".cbb-alert--error")).toContainText("Pro přihlášení zaškrtni souhlas");
+    await s.getByRole("checkbox").check();
+    await s.getByRole("button", { name: "Přihlásit se" }).click();
+    await expect(s.locator(".cbb-alert--error")).toContainText("server odmítl");
+    await s.getByLabel(/e-mail/i).first().fill("ok@example.com");
+    await s.getByRole("button", { name: "Přihlásit se" }).click();
+    await expect(s.getByText(/Poslali jsme ti e-mail/)).toBeVisible();
+  });
+  test("SkipLink je vidět až po fokusu", async ({ page }) => {
+    const s = await open(page, "skiplink");
+    const link = s.getByRole("link", { name: "Přeskočit na obsah" });
+    await link.focus();
+    await expect(link).toBeInViewport();
+  });
+});
