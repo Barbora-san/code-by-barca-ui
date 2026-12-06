@@ -118,7 +118,13 @@ Odkazy s interní cestou (`/projekty`) pak půjdou přes `next/link`, externí (
 ## Přebarvení
 
 ```css
-:root { --cbb-accent: #22d3ee; --cbb-accent-hover: #67e8f9; --cbb-bg: #050505; }
+:root { --cbb-accent: #22d3ee; --cbb-accent-hover: #67e8f9; --cbb-accent-contrast: #000; --cbb-bg: #050505; }
+```
+
+Všechny průsvitné odstíny (okraje, pozadí při najetí, záře, fokus) se počítají přímo z `--cbb-accent`, takže stačí změnit tuto jednu proměnnou. Světlý režim má navíc vlastní tmavší odstín textu akcentu, ten si případně přepiš také:
+
+```css
+[data-theme="light"], .cbb-light { --cbb-accent-fg: #0e7490; --cbb-accent-hover: #06b6d4; }
 ```
 
 Volitelně Tailwind preset: `presets: [require("code-by-barca-ui/tailwind-preset")]` → `bg-cbb-surface text-cbb-accent rounded-cbb-lg`.

@@ -2,6 +2,11 @@
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verzování podle [SemVer](https://semver.org/lang/cs/).
 
+## [Nevydáno]
+
+### Opraveno
+- **Přebarvení akcentu:** průsvitné odstíny žluté byly v `styles.css` napevno (například okraj tlačítka `outline`, záře, fokus, rozsahy v kalendáři), takže po změně `--cbb-accent` zůstávaly nažloutlé. Nově se všechny odvozují z `--cbb-accent` (`color-mix`). Výchozí vzhled se prakticky nemění (porovnáno po pixelech: liší se jen několik jednopixelových linek o odstín). Vyžaduje prohlížeč s podporou `color-mix` (Chrome 111, Safari 16.2, Firefox 113; knihovna už `:has` používala).
+
 ## [1.0.0] – 2026-10-11
 
 První veřejná verze. Obsah knihovny:
