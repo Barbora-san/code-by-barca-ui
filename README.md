@@ -43,6 +43,7 @@ Požadavky: React 18 nebo 19 (`react` a `react-dom` jako peer závislosti), Type
 | Motiv a ovládání | `ThemeToggle`, `CommandPalette`, hooky `useTheme`, `getThemeInitScript`, `useHotkey` (světlý/tmavý/systémový režim přes `data-theme`) |
 | Editory | `MarkdownEditor`, `MarkdownView` (bezpečné vykreslení, `markdownToHtml`), `TableEditor` |
 | Hudba | `MusicPlayer`, `MiniPlayer`, `FullscreenPlayer`, `PlayerQueue`, `MusicPlayerProvider`, `useMusicPlayer` (fronta, shuffle, opakování, bez serveru) |
+| Bloky pro prezentaci | `Countdown`, `ImageAccordion`, `ImageGallery`, `AudioTile`, `ExpandableCards`, `LogoStrip`, `Calendar` s označenými dny (`marks`) |
 | Přihlášení a bezpečnost | `LoginForm`, `ForcedPasswordChangeForm`, `PasswordRecoveryForm`, `PasswordStrength`, `ConfirmWithPassword`, `EditConflictNotice`, `CardForm`, `SkipLink`, `LanguageToggle`, `LocalizedInput`, `NewsletterForm` (ukázkové platby; bez síťování; vše přes callbacky) |
 | Hooky | `useDebounce`, `useMediaQuery`, `useLocalStorage`, `useCopyToClipboard`, `useDisclosure`, `useFocusTrap` |
 | Grafy | `AreaChart`, `LineChart`, `BarChart`, `RadarChart` |

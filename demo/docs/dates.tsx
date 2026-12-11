@@ -30,8 +30,12 @@ function CalendarDemo() {
     <Row gap={32} align="flex-start">
       <Col width={300} gap={8}>
         <span className="demo-eyebrow">mode="single"</span>
-        <Calendar selected={d} onSelect={setD} />
-        <span className="demo-muted">Vybráno: {fmt(d)}</span>
+        <Calendar
+          selected={d}
+          onSelect={setD}
+          marks={[3, 12, 21].map((day) => ({ date: new Date(new Date().getFullYear(), new Date().getMonth(), day), label: "Událost" }))}
+        />
+        <span className="demo-muted">Vybráno: {fmt(d)} · tečky = <code>marks</code></span>
       </Col>
       <Col width={320} gap={8}>
         <span className="demo-eyebrow">mode="range"</span>
@@ -81,6 +85,8 @@ export const DATE_DOCS: Doc[] = [
     code: `const [range, setRange] = useState<DateRange>({ from: null, to: null });
 
 <Calendar selected={date} onSelect={setDate} />
+// označené dny (tečka pod číslem, popisek jako tooltip i pro čtečky)
+<Calendar selected={date} onSelect={setDate} marks={[new Date("2026-12-24"), { date: new Date("2026-12-31"), label: "Silvestr" }]} />
 <Calendar mode="range" range={range} onRangeChange={setRange} months={2} />`,
   },
   {

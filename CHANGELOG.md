@@ -5,6 +5,9 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 ## [Nevydáno]
 
 ### Přidáno
+- **Bloky pro prezentaci:** `Countdown` (+ `useCountdown`, `splitRemaining`, `COUNTDOWN_LABELS_EN`), `ImageAccordion`, `ImageGallery` (mřížka s překryvem a `Lightboxem`), `AudioTile` (čtvercová i podélná dlaždice, spuštění jedné pozastaví ostatní), `ExpandableCards` a `LogoStrip`. Bez závislostí, bez napevno daných barev (vše z `--cbb-accent` a motivu), s popisky pro čtečky a ohledem na omezený pohyb.
+- **`Calendar` má `marks`:** označené dny (tečka pod číslem, popisek jako tooltip i `aria-label`), použitelné pro události a termíny.
+- **Bezpečné adresy:** nové `safeHref`, `safeSrc` a `cssUrl`. Nové komponenty zahazují `javascript:`, `data:text/html` a podobné adresy a do CSS `url()` zapisují adresu s escapováním.
 - **Přihlášení a bezpečnost:** `LoginForm` (heslo a druhý faktor: passkey, kód z aplikace, záložní kód), `ForcedPasswordChangeForm`, `PasswordRecoveryForm`, `PasswordStrength` (+ čisté funkce `passwordStrength`, `createPasswordRules`), `ConfirmWithPassword` (okno „zadej znovu heslo“ pro citlivé akce) a `EditConflictNotice` (lišta při konfliktu verzí 412 / 428). Formuláře nesíťují, neukládají tokeny ani nepřesměrovávají: vše řeší aplikace přes callbacky. Pravidla hesla (12–128 znaků, bez mezer na okrajích) odpovídají backendové utilitě `passwords`; rozhoduje vždy server.
 - **`CardForm`** (+ `formatCardNumber`, `formatExpiry`, `luhnValid`, `cardBrand`): formulář platební karty s formátováním, kontrolou a zamykáním vybraných polí (`lockedFields`) a předvyplněním; určený pro ukázkové platby.
 - **Z Portfolia:** `SkipLink`, `LanguageToggle`, `LocalizedInput` / `LocalizedTextarea` (pole s překlady `{cs, en}`) a `NewsletterForm` (double opt-in, souhlas, honeypot, stav „server se probouzí“). Všechny bez závislosti na kontextech aplikace; jazyk, odeslání i texty se předávají přes props.

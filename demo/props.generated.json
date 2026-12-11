@@ -3668,6 +3668,12 @@
     "doc": "Zakáže výběr dnů po tomto datu."
    },
    {
+    "name": "marks",
+    "type": "(Date | { date: Date; label?: string; })[]",
+    "required": false,
+    "doc": "Označené dny (události, termíny): tečka pod číslem. Prvek může být `Date`, nebo `{ date, label }`;\npopisek se ukáže jako tooltip a čtečky ho přečtou spolu s datem."
+   },
+   {
     "name": "className",
     "type": "string",
     "required": false,
@@ -7514,6 +7520,426 @@
     "doc": ""
    }
   ],
+  "CountdownProps": [
+   {
+    "name": "target",
+    "type": "string | number | Date",
+    "required": true,
+    "doc": "Cílové datum a čas (Date, ISO řetězec nebo časová značka)."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis nad dlaždicemi."
+   },
+   {
+    "name": "completed",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Co se zobrazí po uplynutí času. Bez hodnoty se po konci nezobrazí nic."
+   },
+   {
+    "name": "showSeconds",
+    "type": "boolean",
+    "required": false,
+    "doc": "Zobrazit sekundy (výchozí ano; bez nich se přepočítává jen po 15 s)."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<Record<CountdownUnit, string>>",
+    "required": false,
+    "doc": "Popisky jednotek (výchozí česky; `COUNTDOWN_LABELS_EN` pro angličtinu)."
+   },
+   {
+    "name": "onComplete",
+    "type": "() => void",
+    "required": false,
+    "doc": "Zavolá se jednou, když čas vyprší."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "CountdownParts": [
+   {
+    "name": "days",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "hours",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "minutes",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "seconds",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   }
+  ],
+  "ImageAccordionProps": [
+   {
+    "name": "items",
+    "type": "ImageAccordionItem[]",
+    "required": true,
+    "doc": "Pole položek."
+   },
+   {
+    "name": "trigger",
+    "type": "\"click\" | \"hover\"",
+    "required": false,
+    "doc": "Čím se panel rozbalí: najetím (výchozí) nebo kliknutím. Klávesnice a dotyk fungují vždy."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "doc": "Výška rozbaleného panelu v px (na širokém displeji i výška celé řady)."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "doc": "Zaoblení panelů v px."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "doc": "Mezera mezi panely v px."
+   },
+   {
+    "name": "defaultIndex",
+    "type": "number",
+    "required": false,
+    "doc": "Který panel je na začátku rozbalený."
+   },
+   {
+    "name": "linkLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Text odkazu u rozbaleného panelu."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "ImageAccordionItem": [
+   {
+    "name": "id",
+    "type": "string | number",
+    "required": false,
+    "doc": "Stabilní klíč (výchozí je pořadí)."
+   },
+   {
+    "name": "src",
+    "type": "string",
+    "required": true,
+    "doc": "Adresa obrázku (http/https nebo relativní cesta; ostatní položky se vynechají)."
+   },
+   {
+    "name": "alt",
+    "type": "string",
+    "required": false,
+    "doc": "Alternativní text; prázdný = dekorativní (název se pak čte z `title`)."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis zobrazený po rozbalení."
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text pod nadpisem."
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false,
+    "doc": "Odkaz (tlačítko „Otevřít“ u rozbaleného panelu)."
+   }
+  ],
+  "ImageGalleryProps": [
+   {
+    "name": "items",
+    "type": "ImageGalleryItem[]",
+    "required": true,
+    "doc": "Pole položek."
+   },
+   {
+    "name": "columns",
+    "type": "2 | 3 | 4",
+    "required": false,
+    "doc": "Počet sloupců na širokém displeji (2–4); na úzkém jsou vždy dva."
+   },
+   {
+    "name": "aspect",
+    "type": "string",
+    "required": false,
+    "doc": "Poměr stran dlaždic, např. `\"1 / 1\"` nebo `\"4 / 3\"`."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "doc": "Zaoblení dlaždic v px."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "doc": "Mezera v px."
+   },
+   {
+    "name": "openLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Přístupný název dlaždice (např. „Zvětšit obrázek“); doplní se číslo."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "ImageGalleryItem": [
+   {
+    "name": "src",
+    "type": "string",
+    "required": true,
+    "doc": "Adresa obrázku."
+   },
+   {
+    "name": "alt",
+    "type": "string",
+    "required": false,
+    "doc": "Alternativní text."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis v překryvu (zobrazí se při najetí nebo zaostření)."
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Text v překryvu."
+   }
+  ],
+  "AudioTileProps": [
+   {
+    "name": "src",
+    "type": "string",
+    "required": true,
+    "doc": "Adresa zvukové stopy (http/https nebo relativní cesta)."
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "artist",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "cover",
+    "type": "string",
+    "required": false,
+    "doc": "Obrázek obalu."
+   },
+   {
+    "name": "layout",
+    "type": "\"square\" | \"wide\"",
+    "required": false,
+    "doc": "`square` = čtvercová dlaždice s obalem na pozadí, `wide` = podélná s malým obalem vlevo."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "doc": "Maximální šířka čtverce v px."
+   },
+   {
+    "name": "width",
+    "type": "number",
+    "required": false,
+    "doc": "Maximální šířka podélné dlaždice v px."
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "required": false,
+    "doc": "Zaoblení rohů v px."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<AudioTileLabels>",
+    "required": false,
+    "doc": "Texty pro čtečky obrazovky."
+   },
+   {
+    "name": "onPlayingChange",
+    "type": "(playing: boolean) => void",
+    "required": false,
+    "doc": "Zavolá se při spuštění a pozastavení."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "AudioTileLabels": [
+   {
+    "name": "play",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "pause",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "seek",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   }
+  ],
+  "ExpandableCardsProps": [
+   {
+    "name": "items",
+    "type": "ExpandableCardItem[]",
+    "required": true,
+    "doc": "Pole položek."
+   },
+   {
+    "name": "mode",
+    "type": "\"multiple\" | \"single\"",
+    "required": false,
+    "doc": "`single` = naráz jedna otevřená karta (výchozí), `multiple` = libovolně."
+   },
+   {
+    "name": "defaultOpen",
+    "type": "(string | number)[]",
+    "required": false,
+    "doc": "Klíče karet otevřených na začátku."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "ExpandableCardItem": [
+   {
+    "name": "id",
+    "type": "string | number",
+    "required": false,
+    "doc": "Stabilní klíč (výchozí je pořadí)."
+   },
+   {
+    "name": "icon",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Ikona nebo emoji v barevném čtverci vlevo."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Nadpis."
+   },
+   {
+    "name": "preview",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Krátký náhled pod nadpisem (po rozbalení se zobrazí celý)."
+   },
+   {
+    "name": "content",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Obsah, který se po kliknutí rozbalí."
+   }
+  ],
+  "LogoStripProps": [
+   {
+    "name": "items",
+    "type": "LogoStripItem[]",
+    "required": true,
+    "doc": "Pole položek."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "doc": "Výška loga v px."
+   },
+   {
+    "name": "grayscale",
+    "type": "boolean",
+    "required": false,
+    "doc": "Černobílá loga, barva se vrátí při najetí."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "LogoStripItem": [
+   {
+    "name": "src",
+    "type": "string",
+    "required": true,
+    "doc": "Adresa obrázku."
+   },
+   {
+    "name": "alt",
+    "type": "string",
+    "required": true,
+    "doc": "Název značky (alternativní text)."
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false,
+    "doc": "Odkaz na stránku značky."
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -8029,6 +8455,37 @@
    "wakingText": "\"Server se právě probouzí, může to trvat až minutu…\"",
    "wakingAfterMs": "5000",
    "timeoutMs": "90000"
+  },
+  "Countdown": {
+   "showSeconds": "true"
+  },
+  "ImageAccordion": {
+   "trigger": "\"hover\"",
+   "height": "420",
+   "radius": "20",
+   "gap": "8",
+   "defaultIndex": "0",
+   "linkLabel": "\"Otevřít\""
+  },
+  "ImageGallery": {
+   "columns": "3",
+   "aspect": "\"1 / 1\"",
+   "radius": "16",
+   "gap": "12",
+   "openLabel": "\"Zvětšit obrázek\""
+  },
+  "AudioTile": {
+   "layout": "\"square\"",
+   "size": "320",
+   "width": "640",
+   "radius": "28"
+  },
+  "ExpandableCards": {
+   "mode": "\"single\""
+  },
+  "LogoStrip": {
+   "height": "40",
+   "grayscale": "true"
   }
  }
 }

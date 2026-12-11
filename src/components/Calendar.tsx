@@ -30,6 +30,11 @@ export interface CalendarProps {
   min?: Date;
   /** Zakáže výběr dnů po tomto datu. */
   max?: Date;
+  /**
+   * Označené dny (události, termíny): tečka pod číslem. Prvek může být `Date`, nebo `{ date, label }`;
+   * popisek se ukáže jako tooltip a čtečky ho přečtou spolu s datem.
+   */
+  marks?: Array<Date | { date: Date; label?: string }>;
   /** Vlastní CSS třída přidaná ke kořenovému prvku. */
   className?: string;
 }
@@ -49,6 +54,7 @@ export function Calendar({
   weekdayNames = WEEKDAYS,
   min,
   max,
+  marks,
   className,
 }: CalendarProps) {
   const [view, setView] = useState(() => {
@@ -63,6 +69,14 @@ export function Calendar({
   const to = range?.to ? startOfDay(range.to).getTime() : null;
   const lo = min ? startOfDay(min).getTime() : null;
   const hi = max ? startOfDay(max).getTime() : null;
+  const markMap = new Map<number, string[]>();
+  for (const mark of marks ?? []) {
+    const date = mark instanceof Date ? mark : mark.date;
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) continue;
+    const key = startOfDay(date).getTime();
+    const label = mark instanceof Date ? undefined : mark.label;
+    markMap.set(key, [...(markMap.get(key) ?? []), ...(label ? [label] : [])]);
+  }
   const shift = (n: number) => setView((v) => new Date(v.getFullYear(), v.getMonth() + n, 1));
 
   // během výběru konce ukazuje pás i na dny pod kurzorem
@@ -103,6 +117,8 @@ export function Calendar({
             const isEnd = mode === "range" && previewTo === t && from !== null;
             const inRange = mode === "range" && from !== null && previewTo !== null && t > from && t < previewTo;
             const selectedDay = mode === "single" ? sel === t : isStart || (to !== null && isEnd);
+            const marked = markMap.get(t);
+            const markText = marked?.join(", ");
             return (
               <span
                 key={t}
@@ -117,6 +133,12 @@ export function Calendar({
                   type="button"
                   disabled={disabled}
                   aria-pressed={selectedDay}
+                  title={markText || undefined}
+                  aria-label={
+                    marked
+                      ? `${d.toLocaleDateString(locale, { day: "numeric", month: "long" })}${markText ? `, ${markText}` : ""}`
+                      : undefined
+                  }
                   onClick={() => pick(d)}
                   onMouseEnter={() => setHover(t)}
                   onFocus={() => setHover(t)}
@@ -124,7 +146,8 @@ export function Calendar({
                     "cbb-cal__day",
                     selectedDay && "is-selected",
                     mode === "range" && isEnd && to === null && "is-preview-end",
-                    today === t && !selectedDay && "is-today"
+                    today === t && !selectedDay && "is-today",
+                    marked && "is-marked"
                   )}
                 >
                   {d.getDate()}
