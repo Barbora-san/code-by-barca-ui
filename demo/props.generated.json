@@ -7940,6 +7940,444 @@
     "doc": "Odkaz na stránku značky."
    }
   ],
+  "MarkdownViewV2Props": [
+   {
+    "name": "source",
+    "type": "string",
+    "required": true,
+    "doc": "Text k vykreslení: Markdown + `[color=#hex]`, `[size=lg]` a `==zvýraznění==`."
+   },
+   {
+    "name": "size",
+    "type": "\"small\" | \"normal\" | \"lead\"",
+    "required": false,
+    "doc": "Velikost základního písma: malý, normální nebo úvodní (velký) text."
+   },
+   {
+    "name": "emptyText",
+    "type": "string",
+    "required": false,
+    "doc": "Text, který se zobrazí, když je `source` prázdný."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "MarkdownEditorV2Props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "doc": "Řízená hodnota (Markdown text)."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false,
+    "doc": "Počáteční hodnota (neřízené použití)."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: string) => void",
+    "required": false,
+    "doc": "Zavolá se při změně, dostane novou hodnotu."
+   },
+   {
+    "name": "label",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Popisek / text."
+   },
+   {
+    "name": "hint",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nápověda pod polem."
+   },
+   {
+    "name": "error",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Chybová hláška – zvýrazní pole červeně a připojí text pod něj."
+   },
+   {
+    "name": "placeholder",
+    "type": "string",
+    "required": false,
+    "doc": "Text zobrazený v prázdném poli."
+   },
+   {
+    "name": "rows",
+    "type": "number",
+    "required": false,
+    "doc": "Počet viditelných řádků."
+   },
+   {
+    "name": "tools",
+    "type": "MarkdownToolV2[]",
+    "required": false,
+    "doc": "Které nástroje se v liště zobrazí a v jakém pořadí. Výchozí jsou všechny."
+   },
+   {
+    "name": "colors",
+    "type": "readonly { label: string; value: string; }[]",
+    "required": false,
+    "doc": "Paleta barev v nabídce (jen tvar #rgb / #rrggbb, ostatní se přeskočí)."
+   },
+   {
+    "name": "size",
+    "type": "\"small\" | \"normal\" | \"lead\"",
+    "required": false,
+    "doc": "Velikost písma v editoru i náhledu."
+   },
+   {
+    "name": "defaultView",
+    "type": "\"write\" | \"preview\"",
+    "required": false,
+    "doc": "Se kterým panelem editor začíná."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<Omit<MarkdownEditorV2Labels, \"placeholders\">> & { placeholders?: Partial<MarkdownEditorV2Labels[\"placeholders\"]>; }",
+    "required": false,
+    "doc": "Přepsání textů (čeština je výchozí). Stačí zadat jen to, co měníš."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "doc": "Zakáže prvek (nejde ho použít, je ztlumený)."
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "doc": "Jméno pole pro odeslání formuláře."
+   },
+   {
+    "name": "id",
+    "type": "string",
+    "required": false,
+    "doc": "Atribut `id` prvku (pro propojení s `<label htmlFor>`)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "MarkdownEditorV2Labels": [
+   {
+    "name": "write",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek karty s psaním."
+   },
+   {
+    "name": "preview",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek karty s náhledem."
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": true,
+    "doc": "Text v náhledu, když je pole prázdné."
+   },
+   {
+    "name": "toolbar",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek lišty nástrojů (čtečky obrazovky)."
+   },
+   {
+    "name": "h1",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek tlačítka nadpisu."
+   },
+   {
+    "name": "h2",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "bold",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "italic",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "mark",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "size",
+    "type": "string",
+    "required": true,
+    "doc": "Velikost."
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "sup",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "sub",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "reset",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek tlačítka bez barvy / bez velikosti v nabídce."
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek tlačítka kódu."
+   },
+   {
+    "name": "link",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "ul",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "ol",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "quote",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "placeholders",
+    "type": "{ bold: string; italic: string; mark: string; size: string; color: string; sup: string; sub: string; code: string; link: string; image: string; item: string; heading: string; quote: string; }",
+    "required": true,
+    "doc": "Výchozí text vložený místo prázdného výběru."
+   }
+  ],
+  "IconSlotProps": [
+   {
+    "name": "icon",
+    "type": "null | { kind: \"preset\"; value: IconPresetName | (string & {}); } | { kind: \"emoji\"; value: string; } | { kind: \"image\"; value: string; alt?: string; } | { kind: \"none\"; }",
+    "required": false,
+    "doc": "Co se zobrazí. Neznámý název nebo nebezpečná adresa obrázku se nezobrazí."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "doc": "Velikost v px."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "CalloutProps": [
+   {
+    "name": "variant",
+    "type": "\"success\" | \"info\" | \"warning\" | \"tip\" | \"caution\" | \"note\"",
+    "required": false,
+    "doc": "Předvolba barvy a výchozí ikony."
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis (tučně)."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Obsah; třeba `MarkdownViewV2`."
+   },
+   {
+    "name": "icon",
+    "type": "{ kind: \"preset\"; value: IconPresetName | (string & {}); } | { kind: \"emoji\"; value: string; } | { kind: \"image\"; value: string; alt?: string; } | { kind: \"none\"; }",
+    "required": false,
+    "doc": "Vlastní ikona. `{ kind: \"none\" }` ikonu skryje; bez zadání se vezme výchozí podle `variant`."
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní barva proužku a ikony (#rgb / #rrggbb), přepíše barvu předvolby."
+   },
+   {
+    "name": "barWidth",
+    "type": "number",
+    "required": false,
+    "doc": "Šířka postranního proužku v px (0–12)."
+   },
+   {
+    "name": "tinted",
+    "type": "boolean",
+    "required": false,
+    "doc": "Jemně vybarvené pozadí."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "InfoRowsV2Props": [
+   {
+    "name": "rows",
+    "type": "InfoRowsV2Row[]",
+    "required": true,
+    "doc": "Řádky seznamu."
+   },
+   {
+    "name": "leftWidth",
+    "type": "number",
+    "required": false,
+    "doc": "Šířka levého sloupce v % (15–50)."
+   },
+   {
+    "name": "bordered",
+    "type": "boolean",
+    "required": false,
+    "doc": "Oddělovací čáry mezi řádky."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "InfoRowsV2Row": [
+   {
+    "name": "label",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Levý sloupec: text (štítek), nebo ikona/emoji/obrázek."
+   },
+   {
+    "name": "icon",
+    "type": "{ kind: \"preset\"; value: IconPresetName | (string & {}); } | { kind: \"emoji\"; value: string; } | { kind: \"image\"; value: string; alt?: string; } | { kind: \"none\"; }",
+    "required": false,
+    "doc": "Ikona nebo emoji vlevo místo textu (`label` se pak použije jako popisek pro čtečky)."
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": false,
+    "doc": "Pravý sloupec: bohatý text (Markdown + barva a velikost)."
+   },
+   {
+    "name": "content",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Pravý sloupec jako vlastní obsah (má přednost před `text`)."
+   }
+  ],
+  "TextCardsProps": [
+   {
+    "name": "cards",
+    "type": "TextCard[]",
+    "required": true,
+    "doc": "Karty."
+   },
+   {
+    "name": "layout",
+    "type": "\"grid\" | \"two_one\" | \"one_two\" | \"three_one\" | \"featured\"",
+    "required": false,
+    "doc": "Rozložení: `grid` – stejné sloupce, `two_one` – široký + úzký, `one_two` – úzký + široký,\n`three_one` – tři zúžené + jeden široký, `featured` – první karta přes celou šířku."
+   },
+   {
+    "name": "columns",
+    "type": "number",
+    "required": false,
+    "doc": "Počet sloupců u `grid` (1–4)."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "TextCard": [
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Nadpis karty."
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": false,
+    "doc": "Bohatý text (Markdown + barva a velikost)."
+   },
+   {
+    "name": "content",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Vlastní obsah (má přednost před `text`)."
+   },
+   {
+    "name": "icon",
+    "type": "{ kind: \"preset\"; value: IconPresetName | (string & {}); } | { kind: \"emoji\"; value: string; } | { kind: \"image\"; value: string; alt?: string; } | { kind: \"none\"; }",
+    "required": false,
+    "doc": "Ikona, emoji nebo obrázek nad nadpisem."
+   },
+   {
+    "name": "wide",
+    "type": "boolean",
+    "required": false,
+    "doc": "Karta zabere v mřížce dva sloupce."
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -8486,6 +8924,33 @@
   "LogoStrip": {
    "height": "40",
    "grayscale": "true"
+  },
+  "MarkdownViewV2": {
+   "size": "\"normal\""
+  },
+  "MarkdownEditorV2": {
+   "defaultValue": "\"\"",
+   "rows": "10",
+   "tools": "ALL_TOOLS",
+   "colors": "RICH_COLORS",
+   "size": "\"normal\"",
+   "defaultView": "\"write\""
+  },
+  "IconSlot": {
+   "size": "22"
+  },
+  "Callout": {
+   "variant": "\"info\"",
+   "barWidth": "4",
+   "tinted": "true"
+  },
+  "InfoRowsV2": {
+   "leftWidth": "30",
+   "bordered": "true"
+  },
+  "TextCards": {
+   "layout": "\"grid\"",
+   "columns": "3"
   }
  }
 }

@@ -5,6 +5,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), ve
 ## [Nevydáno]
 
 ### Přidáno
+- **Verze 2 pro bohatý text a textové bloky** (původní komponenty beze změny): `MarkdownViewV2` a `MarkdownEditorV2` (navíc `[size=…]`, `[color=#hex]`, `==zvýraznění==`; velikosti jsou pevné plynulé stupně, barva jen #rgb/#rrggbb, vše ostatní se escapuje), `richTextToHtml`, `Callout` (proužek + ikona, předvolby), `IconSlot` (vestavěná ikona / emoji / obrázek), `InfoRowsV2` a `TextCards` (rozložení grid, two_one, one_two, three_one, featured). Přeneseno z editoru Portfolia.
 - **Bloky pro prezentaci:** `Countdown` (+ `useCountdown`, `splitRemaining`, `COUNTDOWN_LABELS_EN`), `ImageAccordion`, `ImageGallery` (mřížka s překryvem a `Lightboxem`), `AudioTile` (čtvercová i podélná dlaždice, spuštění jedné pozastaví ostatní), `ExpandableCards` a `LogoStrip`. Bez závislostí, bez napevno daných barev (vše z `--cbb-accent` a motivu), s popisky pro čtečky a ohledem na omezený pohyb.
 - **`Calendar` má `marks`:** označené dny (tečka pod číslem, popisek jako tooltip i `aria-label`), použitelné pro události a termíny.
 - **Bezpečné adresy:** nové `safeHref`, `safeSrc` a `cssUrl`. Nové komponenty zahazují `javascript:`, `data:text/html` a podobné adresy a do CSS `url()` zapisují adresu s escapováním.

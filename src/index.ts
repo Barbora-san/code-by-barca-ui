@@ -287,3 +287,19 @@ export type { ExpandableCardsProps, ExpandableCardItem } from "./components/Expa
 export { LogoStrip } from "./components/LogoStrip";
 export type { LogoStripProps, LogoStripItem } from "./components/LogoStrip";
 export { safeHref, safeSrc, cssUrl } from "./lib/safe";
+
+// Verze 2: bohatý text (velikost, barva, zvýraznění), Callout, řádky a textové karty
+export { richTextToHtml, isSafeColor, RICH_SIZES, RICH_COLORS } from "./lib/richtext";
+export type { RichSize } from "./lib/richtext";
+export { MarkdownViewV2 } from "./components/MarkdownViewV2";
+export type { MarkdownViewV2Props } from "./components/MarkdownViewV2";
+export { MarkdownEditorV2 } from "./components/MarkdownEditorV2";
+export type { MarkdownEditorV2Props, MarkdownEditorV2Labels, MarkdownToolV2 } from "./components/MarkdownEditorV2";
+export { IconSlot, ICON_PRESETS } from "./components/IconSlot";
+export type { IconSlotProps, IconSpec, IconPresetName } from "./components/IconSlot";
+export { Callout } from "./components/Callout";
+export type { CalloutProps, CalloutVariant } from "./components/Callout";
+export { InfoRowsV2 } from "./components/InfoRowsV2";
+export type { InfoRowsV2Props, InfoRowsV2Row } from "./components/InfoRowsV2";
+export { TextCards } from "./components/TextCards";
+export type { TextCardsProps, TextCard, TextCardsLayout } from "./components/TextCards";
