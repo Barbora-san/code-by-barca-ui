@@ -303,3 +303,25 @@ export { InfoRowsV2 } from "./components/InfoRowsV2";
 export type { InfoRowsV2Props, InfoRowsV2Row } from "./components/InfoRowsV2";
 export { TextCards } from "./components/TextCards";
 export type { TextCardsProps, TextCard, TextCardsLayout } from "./components/TextCards";
+
+// E-shop: ceny v nejmenších jednotkách, karta produktu, košík, doprava, slevový kód, průběh objednávky
+export { formatMoney, cartTotals, discountPercent, currencyDigits } from "./lib/money";
+export type { CartTotals, CartTotalsOptions, CartLineInput } from "./lib/money";
+export { PriceTag } from "./components/shop/PriceTag";
+export type { PriceTagProps } from "./components/shop/PriceTag";
+export { StockBadge } from "./components/shop/StockBadge";
+export type { StockBadgeProps, StockBadgeLabels } from "./components/shop/StockBadge";
+export { VariantPicker } from "./components/shop/VariantPicker";
+export type { VariantPickerProps, VariantOption } from "./components/shop/VariantPicker";
+export { CartLine } from "./components/shop/CartLine";
+export type { CartLineProps } from "./components/shop/CartLine";
+export { CartSummary } from "./components/shop/CartSummary";
+export type { CartSummaryProps, CartSummaryLabels } from "./components/shop/CartSummary";
+export { ShippingOptions } from "./components/shop/ShippingOptions";
+export type { ShippingOptionsProps, ShippingOption } from "./components/shop/ShippingOptions";
+export { PromoCodeInput } from "./components/shop/PromoCodeInput";
+export type { PromoCodeInputProps, PromoResult } from "./components/shop/PromoCodeInput";
+export { OrderTimeline } from "./components/shop/OrderTimeline";
+export type { OrderTimelineProps, OrderStep } from "./components/shop/OrderTimeline";
+export { ProductCard } from "./components/shop/ProductCard";
+export type { ProductCardProps } from "./components/shop/ProductCard";

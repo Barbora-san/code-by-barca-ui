@@ -8378,6 +8378,673 @@
     "doc": "Karta zabere v mřížce dva sloupce."
    }
   ],
+  "CartTotals": [
+   {
+    "name": "subtotal",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "discount",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "shipping",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "total",
+    "type": "number",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "vat",
+    "type": "number",
+    "required": true,
+    "doc": "DPH obsažené v `total`."
+   },
+   {
+    "name": "items",
+    "type": "number",
+    "required": true,
+    "doc": "Celkový počet kusů."
+   }
+  ],
+  "CartTotalsOptions": [
+   {
+    "name": "discount",
+    "type": "number",
+    "required": false,
+    "doc": "Sleva v nejmenších jednotkách; nikdy nesníží mezisoučet pod nulu."
+   },
+   {
+    "name": "shipping",
+    "type": "number",
+    "required": false,
+    "doc": "Doprava a platba v nejmenších jednotkách."
+   },
+   {
+    "name": "vatRate",
+    "type": "number",
+    "required": false,
+    "doc": "Sazba DPH jako desetinné číslo (0.21 = 21 %); DPH se jen vyčíslí z celkové ceny, nepřičítá se."
+   }
+  ],
+  "CartLineInput": [
+   {
+    "name": "unitPrice",
+    "type": "number",
+    "required": true,
+    "doc": "Cena za kus v nejmenších jednotkách (včetně DPH)."
+   },
+   {
+    "name": "qty",
+    "type": "number",
+    "required": true,
+    "doc": "Počet kusů (celé číslo ≥ 0)."
+   }
+  ],
+  "PriceTagProps": [
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "doc": "Aktuální cena v nejmenších jednotkách (haléře, centy)."
+   },
+   {
+    "name": "compareAt",
+    "type": "number",
+    "required": false,
+    "doc": "Původní cena před slevou (nejmenší jednotky); zobrazí se přeškrtnutě a procento slevy."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": true,
+    "doc": "Kód měny (ISO 4217)."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování (výchozí `cs-CZ`)."
+   },
+   {
+    "name": "compareAtLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Text před původní cenou pro čtečky obrazovky."
+   },
+   {
+    "name": "size",
+    "type": "\"sm\" | \"md\" | \"lg\"",
+    "required": false,
+    "doc": "Velikost: malá, běžná nebo velká."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "StockBadgeProps": [
+   {
+    "name": "stock",
+    "type": "null | number",
+    "required": true,
+    "doc": "Počet kusů skladem; `null` = vždy dostupné / na objednávku."
+   },
+   {
+    "name": "lowThreshold",
+    "type": "number",
+    "required": false,
+    "doc": "Do kolika kusů se zásoba považuje za nízkou."
+   },
+   {
+    "name": "labels",
+    "type": "StockBadgeLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "StockBadgeLabels": [
+   {
+    "name": "inStock",
+    "type": "string",
+    "required": false,
+    "doc": "Text, když je skladem."
+   },
+   {
+    "name": "low",
+    "type": "(stock: number) => string",
+    "required": false,
+    "doc": "Text při nízké zásobě; dostane počet kusů."
+   },
+   {
+    "name": "out",
+    "type": "string",
+    "required": false,
+    "doc": "Text, když je vyprodáno."
+   },
+   {
+    "name": "onDemand",
+    "type": "string",
+    "required": false,
+    "doc": "Text, když je zboží na objednávku (`stock` je `null`)."
+   }
+  ],
+  "VariantPickerProps": [
+   {
+    "name": "options",
+    "type": "VariantOption[]",
+    "required": true,
+    "doc": "Dostupné varianty."
+   },
+   {
+    "name": "value",
+    "type": "null | string",
+    "required": false,
+    "doc": "Vybraná varianta (řízené použití)."
+   },
+   {
+    "name": "onChange",
+    "type": "(value: string) => void",
+    "required": false,
+    "doc": "Zavolá se při výběru."
+   },
+   {
+    "name": "type",
+    "type": "\"pill\" | \"swatch\"",
+    "required": false,
+    "doc": "Vzhled: barevné vzorky nebo tlačítka s textem (velikosti, materiály)."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "doc": "Nadpis skupiny pro čtečky obrazovky."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "VariantOption": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "doc": "Hodnota varianty (kód)."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "doc": "Popisek varianty."
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "required": false,
+    "doc": "Barva vzorku (#rgb / #rrggbb), jen u `type=\"swatch\"`."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "doc": "Varianta není dostupná: zobrazí se přeškrtnutě a nejde vybrat."
+   }
+  ],
+  "CartLineProps": [
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Název produktu."
+   },
+   {
+    "name": "detail",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Doplněk pod názvem (varianta, velikost)."
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false,
+    "doc": "Adresa obrázku; nebezpečné adresy se nevykreslí."
+   },
+   {
+    "name": "unitPrice",
+    "type": "number",
+    "required": true,
+    "doc": "Cena za kus v nejmenších jednotkách."
+   },
+   {
+    "name": "qty",
+    "type": "number",
+    "required": true,
+    "doc": "Počet kusů."
+   },
+   {
+    "name": "minQty",
+    "type": "number",
+    "required": false,
+    "doc": "Nejmenší počet (výchozí 1)."
+   },
+   {
+    "name": "maxQty",
+    "type": "number",
+    "required": false,
+    "doc": "Největší počet (např. skladem)."
+   },
+   {
+    "name": "onQtyChange",
+    "type": "(qty: number) => void",
+    "required": false,
+    "doc": "Změna počtu kusů."
+   },
+   {
+    "name": "onRemove",
+    "type": "() => void",
+    "required": false,
+    "doc": "Odebrání řádku. Bez něj se tlačítko nezobrazí."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": true,
+    "doc": "Kód měny (ISO 4217)."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování."
+   },
+   {
+    "name": "removeLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Popisek tlačítka odebrání (čtečky obrazovky)."
+   },
+   {
+    "name": "qtyLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Popisek pole s počtem kusů."
+   },
+   {
+    "name": "readOnly",
+    "type": "boolean",
+    "required": false,
+    "doc": "Jen pro čtení (shrnutí objednávky): počet se zobrazí jako „2×“."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "CartSummaryProps": [
+   {
+    "name": "totals",
+    "type": "CartTotals",
+    "required": true,
+    "doc": "Částky z `cartTotals()` (nejmenší jednotky)."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": true,
+    "doc": "Kód měny (ISO 4217)."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování."
+   },
+   {
+    "name": "vatRate",
+    "type": "number",
+    "required": false,
+    "doc": "Sazba DPH (0.21 = 21 %) jen pro popisek řádku DPH. Bez ní se DPH nezobrazí."
+   },
+   {
+    "name": "hideShipping",
+    "type": "boolean",
+    "required": false,
+    "doc": "Doprava ještě není vybraná: řádek se nezobrazí."
+   },
+   {
+    "name": "labels",
+    "type": "CartSummaryLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Tlačítko pokračování, poznámka apod. pod souhrnem."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "CartSummaryLabels": [
+   {
+    "name": "subtotal",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "discount",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "shipping",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "total",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "free",
+    "type": "string",
+    "required": false,
+    "doc": "Text u dopravy zdarma."
+   },
+   {
+    "name": "vat",
+    "type": "(ratePercent: number) => string",
+    "required": false,
+    "doc": "Popisek DPH; dostane sazbu v procentech."
+   }
+  ],
+  "ShippingOptions": [],
+  "ShippingOptionsProps": [
+   {
+    "name": "options",
+    "type": "ShippingOption[]",
+    "required": true,
+    "doc": "Dostupné možnosti."
+   },
+   {
+    "name": "value",
+    "type": "null | string",
+    "required": false,
+    "doc": "Vybraná možnost (`id`)."
+   },
+   {
+    "name": "onChange",
+    "type": "(id: string) => void",
+    "required": false,
+    "doc": "Zavolá se při výběru."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": true,
+    "doc": "Kód měny (ISO 4217)."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "doc": "Nadpis skupiny pro čtečky obrazovky."
+   },
+   {
+    "name": "freeLabel",
+    "type": "string",
+    "required": false,
+    "doc": "Text místo ceny 0."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "ShippingOption": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Kód způsobu dopravy."
+   },
+   {
+    "name": "label",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Název (Zásilkovna, osobní odběr…)."
+   },
+   {
+    "name": "description",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Doplňující popis (termín, místo)."
+   },
+   {
+    "name": "price",
+    "type": "number",
+    "required": true,
+    "doc": "Cena v nejmenších jednotkách; 0 = zdarma."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "doc": "Nedostupná možnost."
+   }
+  ],
+  "PromoCodeInputProps": [
+   {
+    "name": "onApply",
+    "type": "(code: string) => Promise<PromoResult> | PromoResult",
+    "required": true,
+    "doc": "Ověření kódu na serveru. Komponenta kód jen odešle, o slevě rozhoduje server."
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "doc": "Nejdelší povolená délka kódu."
+   },
+   {
+    "name": "labels",
+    "type": "{ input?: string; apply?: string; error?: string; }",
+    "required": false,
+    "doc": "Popisky a texty."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "PromoResult": [
+   {
+    "name": "ok",
+    "type": "boolean",
+    "required": true,
+    "doc": "Kód byl přijat."
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "required": false,
+    "doc": "Zpráva pro uživatele (např. „Sleva 10 %“, „Kód neplatí“)."
+   }
+  ],
+  "OrderTimelineProps": [
+   {
+    "name": "steps",
+    "type": "OrderStep[]",
+    "required": true,
+    "doc": "Kroky v pořadí, v jakém objednávka probíhá."
+   },
+   {
+    "name": "current",
+    "type": "string",
+    "required": true,
+    "doc": "Klíč aktuálního kroku; předchozí jsou hotové, další čekají. Neznámý klíč = nic není hotové."
+   },
+   {
+    "name": "cancelled",
+    "type": "boolean",
+    "required": false,
+    "doc": "Objednávka byla zrušena: aktuální krok se označí jako zrušený."
+   },
+   {
+    "name": "statusLabels",
+    "type": "{ done?: string; current?: string; pending?: string; cancelled?: string; }",
+    "required": false,
+    "doc": "Text pro čtečky: hotovo / probíhá / čeká / zrušeno."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "OrderStep": [
+   {
+    "name": "key",
+    "type": "string",
+    "required": true,
+    "doc": "Unikátní klíč kroku."
+   },
+   {
+    "name": "label",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Název (Přijatá, Zabalená, Odeslaná…)."
+   },
+   {
+    "name": "meta",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Datum nebo doplňující text (např. čas změny)."
+   }
+  ],
+  "ProductCardProps": [
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": true,
+    "doc": "Název produktu."
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false,
+    "doc": "Adresa obrázku; nebezpečné adresy se nevykreslí."
+   },
+   {
+    "name": "imageAlt",
+    "type": "string",
+    "required": false,
+    "doc": "Alternativní text obrázku (prázdný = dekorativní)."
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false,
+    "doc": "Odkaz na detail. Bez něj je karta bez odkazu."
+   },
+   {
+    "name": "badge",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Štítek v rohu obrázku (Novinka, −20 %)."
+   },
+   {
+    "name": "subtitle",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Krátký popis nebo podtitul (autor, značka)."
+   },
+   {
+    "name": "price",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Cena – obvykle `<PriceTag />`."
+   },
+   {
+    "name": "rating",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Hodnocení – obvykle `<Rating readOnly />`."
+   },
+   {
+    "name": "stock",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Dostupnost – obvykle `<StockBadge />`."
+   },
+   {
+    "name": "actions",
+    "type": "ReactNode",
+    "required": false,
+    "doc": "Akce (tlačítko do košíku, oblíbené)."
+   },
+   {
+    "name": "imageRatio",
+    "type": "string",
+    "required": false,
+    "doc": "Poměr stran obrázku, např. `3 / 4` pro knihy, `1` pro čtverec."
+   },
+   {
+    "name": "horizontal",
+    "type": "boolean",
+    "required": false,
+    "doc": "Vodorovné rozložení (obrázek vlevo) pro seznamy."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -8951,6 +9618,39 @@
   "TextCards": {
    "layout": "\"grid\"",
    "columns": "3"
+  },
+  "PriceTag": {
+   "locale": "\"cs-CZ\"",
+   "compareAtLabel": "\"Původní cena\"",
+   "size": "\"md\""
+  },
+  "StockBadge": {
+   "lowThreshold": "5",
+   "labels": "{}"
+  },
+  "VariantPicker": {
+   "type": "\"pill\""
+  },
+  "CartLine": {
+   "minQty": "1",
+   "locale": "\"cs-CZ\"",
+   "removeLabel": "\"Odebrat z košíku\"",
+   "qtyLabel": "\"Počet kusů\""
+  },
+  "CartSummary": {
+   "locale": "\"cs-CZ\"",
+   "labels": "{}"
+  },
+  "PromoCodeInput": {
+   "maxLength": "40",
+   "labels": "{}"
+  },
+  "OrderTimeline": {
+   "statusLabels": "{}"
+  },
+  "ProductCard": {
+   "imageAlt": "\"\"",
+   "imageRatio": "\"4 / 3\""
   }
  }
 }
