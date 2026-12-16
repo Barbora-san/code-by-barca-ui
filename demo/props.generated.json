@@ -9045,6 +9045,650 @@
     "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
    }
   ],
+  "DiffOp": [
+   {
+    "name": "type",
+    "type": "\"del\" | \"same\" | \"add\"",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": true,
+    "doc": ""
+   }
+  ],
+  "SessionListProps": [
+   {
+    "name": "sessions",
+    "type": "SessionItem[]",
+    "required": true,
+    "doc": "Aktivní relace (z backendu, např. `list_sessions`)."
+   },
+   {
+    "name": "onRevoke",
+    "type": "(id: string) => Promise<void> | void",
+    "required": false,
+    "doc": "Odhlášení jedné relace; vrací slib, během něj je tlačítko zablokované."
+   },
+   {
+    "name": "onRevokeOthers",
+    "type": "() => Promise<void> | void",
+    "required": false,
+    "doc": "„Odhlásit všude jinde“; tlačítko se zobrazí, jen když existují další relace."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování dat."
+   },
+   {
+    "name": "labels",
+    "type": "SessionListLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "SessionItem": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Identifikátor relace."
+   },
+   {
+    "name": "last_used_at",
+    "type": "null | string | number | Date",
+    "required": false,
+    "doc": "Poslední použití (ISO řetězec nebo datum)."
+   },
+   {
+    "name": "created_at",
+    "type": "null | string | number | Date",
+    "required": false,
+    "doc": "Vytvoření relace."
+   },
+   {
+    "name": "user_agent",
+    "type": "null | string",
+    "required": false,
+    "doc": "Hlavička User-Agent; zobrazí se jako „Chrome · Windows“."
+   },
+   {
+    "name": "is_current",
+    "type": "boolean",
+    "required": false,
+    "doc": "Je to relace, ve které uživatel právě je."
+   }
+  ],
+  "SessionListLabels": [
+   {
+    "name": "current",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "lastUsed",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "signedIn",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "unknownDevice",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "revoke",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "revokeOthers",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "AuditLogListProps": [
+   {
+    "name": "entries",
+    "type": "AuditEntry[]",
+    "required": true,
+    "doc": "Záznamy; řadí se od nejnovějších."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování dat."
+   },
+   {
+    "name": "pageSize",
+    "type": "number",
+    "required": false,
+    "doc": "Kolik záznamů se ukáže najednou (tlačítko „Zobrazit další“ přidá stejný počet)."
+   },
+   {
+    "name": "labels",
+    "type": "AuditLogListLabels",
+    "required": false,
+    "doc": "Překlad textů a popisků – výchozí je čeština."
+   },
+   {
+    "name": "describeAction",
+    "type": "(action: string) => string",
+    "required": false,
+    "doc": "Překlad kódu akce na lidský popis; bez něj se ukáže kód."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "AuditEntry": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `id` prvku (pro propojení s `<label htmlFor>`)."
+   },
+   {
+    "name": "at",
+    "type": "string | number | Date",
+    "required": true,
+    "doc": "Čas události."
+   },
+   {
+    "name": "actor",
+    "type": "string",
+    "required": false,
+    "doc": "Kdo akci provedl (uživatelské jméno, „system“)."
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "required": true,
+    "doc": "Kód akce, např. `login.success`, `article.publish`."
+   },
+   {
+    "name": "target",
+    "type": "string",
+    "required": false,
+    "doc": "Čeho se akce týkala."
+   },
+   {
+    "name": "outcome",
+    "type": "\"success\" | \"error\" | \"denied\"",
+    "required": false,
+    "doc": "Výsledek: úspěch, odmítnuto nebo chyba."
+   },
+   {
+    "name": "detail",
+    "type": "string",
+    "required": false,
+    "doc": "Doplňující údaje (IP je vhodné předat už zkrácenou)."
+   }
+  ],
+  "AuditLogListLabels": [
+   {
+    "name": "search",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "allOutcomes",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "success",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "denied",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "error",
+    "type": "string",
+    "required": false,
+    "doc": "Chybová hláška – zvýrazní pole červeně a připojí text pod něj."
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "time",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "actor",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "target",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "result",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "VersionHistoryProps": [
+   {
+    "name": "versions",
+    "type": "ContentVersion[]",
+    "required": true,
+    "doc": "Verze obsahu. Pořadí je jedno, řadí se od nejnovější."
+   },
+   {
+    "name": "onRestore",
+    "type": "(version: ContentVersion) => void",
+    "required": false,
+    "doc": "Obnovení vybrané verze. Bez něj se tlačítko nezobrazí; o změně rozhoduje a ukládá hostitel."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování dat."
+   },
+   {
+    "name": "labels",
+    "type": "VersionHistoryLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "ContentVersion": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `id` prvku (pro propojení s `<label htmlFor>`)."
+   },
+   {
+    "name": "at",
+    "type": "string | number | Date",
+    "required": true,
+    "doc": "Čas uložení."
+   },
+   {
+    "name": "author",
+    "type": "string",
+    "required": false,
+    "doc": "Kdo verzi uložil."
+   },
+   {
+    "name": "note",
+    "type": "string",
+    "required": false,
+    "doc": "Krátký popis změny."
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": true,
+    "doc": "Celý text verze (plain text / Markdown zdroj)."
+   }
+  ],
+  "VersionHistoryLabels": [
+   {
+    "name": "versions",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "current",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "compareWith",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "restore",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "noChanges",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "MediaLibraryProps": [
+   {
+    "name": "items",
+    "type": "MediaItem[]",
+    "required": true,
+    "doc": "Nahrané soubory."
+   },
+   {
+    "name": "selectedIds",
+    "type": "string[]",
+    "required": false,
+    "doc": "Vybrané položky (řízené použití). Bez zadání se výběr drží uvnitř."
+   },
+   {
+    "name": "onSelectionChange",
+    "type": "(ids: string[]) => void",
+    "required": false,
+    "doc": "Změna výběru."
+   },
+   {
+    "name": "onDelete",
+    "type": "(item: MediaItem) => Promise<void> | void",
+    "required": false,
+    "doc": "Smazání položky; ve výchozím stavu až po druhém potvrzení v komponentě."
+   },
+   {
+    "name": "usedBytes",
+    "type": "number",
+    "required": false,
+    "doc": "Obsazené místo v bajtech. Bez něj se ukazatel kvóty nezobrazí."
+   },
+   {
+    "name": "limitBytes",
+    "type": "number",
+    "required": false,
+    "doc": "Limit kvóty v bajtech."
+   },
+   {
+    "name": "multiple",
+    "type": "boolean",
+    "required": false,
+    "doc": "Povolit výběr více položek."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování."
+   },
+   {
+    "name": "labels",
+    "type": "MediaLibraryLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "MediaItem": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `id` prvku (pro propojení s `<label htmlFor>`)."
+   },
+   {
+    "name": "url",
+    "type": "string",
+    "required": true,
+    "doc": "Adresa náhledu; nebezpečné adresy se nevykreslí."
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "doc": "Název souboru."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "doc": "Velikost v bajtech."
+   },
+   {
+    "name": "alt",
+    "type": "string",
+    "required": false,
+    "doc": "Alternativní text; zobrazí se u položky."
+   }
+  ],
+  "MediaLibraryLabels": [
+   {
+    "name": "used",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "select",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "delete",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "confirmDelete",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "cancel",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "quotaFull",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
+  "OutboxQueueProps": [
+   {
+    "name": "items",
+    "type": "OutboxItem[]",
+    "required": true,
+    "doc": "Zprávy ve frontě."
+   },
+   {
+    "name": "onRetry",
+    "type": "(item: OutboxItem) => Promise<void> | void",
+    "required": false,
+    "doc": "Opakované odeslání neúspěšné zprávy. Bez něj se tlačítko nezobrazí."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "doc": "Jazyk formátování dat."
+   },
+   {
+    "name": "labels",
+    "type": "OutboxQueueLabels",
+    "required": false,
+    "doc": "Překlad textů – výchozí je čeština."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "doc": "Vlastní CSS třída přidaná ke kořenovému prvku."
+   }
+  ],
+  "OutboxItem": [
+   {
+    "name": "id",
+    "type": "string",
+    "required": true,
+    "doc": "Atribut `id` prvku (pro propojení s `<label htmlFor>`)."
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": true,
+    "doc": "Příjemce; vhodné předat už zkrácený (j***@example.com)."
+   },
+   {
+    "name": "subject",
+    "type": "string",
+    "required": true,
+    "doc": "Předmět zprávy."
+   },
+   {
+    "name": "status",
+    "type": "\"pending\" | \"sent\" | \"failed\"",
+    "required": true,
+    "doc": ""
+   },
+   {
+    "name": "attempts",
+    "type": "number",
+    "required": false,
+    "doc": "Počet pokusů o odeslání."
+   },
+   {
+    "name": "next_attempt_at",
+    "type": "null | string | number | Date",
+    "required": false,
+    "doc": "Čas dalšího pokusu (u čekajících)."
+   },
+   {
+    "name": "sent_at",
+    "type": "null | string | number | Date",
+    "required": false,
+    "doc": "Čas odeslání (u odeslaných)."
+   },
+   {
+    "name": "last_error",
+    "type": "null | string",
+    "required": false,
+    "doc": "Poslední chyba; zobrazí se jako text, nikdy ne HTML. Nedávejte do ní tajné údaje."
+   }
+  ],
+  "OutboxQueueLabels": [
+   {
+    "name": "pending",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "sent",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "failed",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "retry",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "attempts",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "next",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   },
+   {
+    "name": "empty",
+    "type": "string",
+    "required": false,
+    "doc": ""
+   }
+  ],
   "IconProps": [
    {
     "name": "size",
@@ -9651,6 +10295,27 @@
   "ProductCard": {
    "imageAlt": "\"\"",
    "imageRatio": "\"4 / 3\""
+  },
+  "SessionList": {
+   "locale": "\"cs-CZ\"",
+   "labels": "{}"
+  },
+  "AuditLogList": {
+   "locale": "\"cs-CZ\"",
+   "pageSize": "25",
+   "labels": "{}"
+  },
+  "VersionHistory": {
+   "locale": "\"cs-CZ\"",
+   "labels": "{}"
+  },
+  "MediaLibrary": {
+   "locale": "\"cs-CZ\"",
+   "labels": "{}"
+  },
+  "OutboxQueue": {
+   "locale": "\"cs-CZ\"",
+   "labels": "{}"
   }
  }
 }

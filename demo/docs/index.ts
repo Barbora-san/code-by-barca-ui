@@ -16,6 +16,7 @@ import { AUTH_DOCS } from "./auth";
 import { BLOCK_DOCS } from "./blocks";
 import { EDITOR_V2_DOCS } from "./editorv2";
 import { SHOP_DOCS } from "./shop";
+import { ADMIN_DOCS } from "./admin";
 import type { Category, Doc } from "./types";
 
 // Všechny bloky na jednom místě; nové (DATE_DOCS) přepíšou starší se stejným id.
@@ -32,6 +33,7 @@ for (const d of AUTH_DOCS) ALL.set(d.id, d);
 for (const d of BLOCK_DOCS) ALL.set(d.id, d);
 for (const d of EDITOR_V2_DOCS) ALL.set(d.id, d);
 for (const d of SHOP_DOCS) ALL.set(d.id, d);
+for (const d of ADMIN_DOCS) ALL.set(d.id, d);
 
 /** Pořadí a rozřazení do kategorií – jediné místo, které se upravuje. */
 const LAYOUT: { id: string; title: string; ids: string[] }[] = [
@@ -48,6 +50,7 @@ const LAYOUT: { id: string; title: string; ids: string[] }[] = [
   { id: "bloky", title: "Bloky pro prezentaci", ids: ["countdown", "imageaccordion", "imagegallery", "audiotile", "expandablecards", "logostrip"] },
   { id: "editor-v2", title: "Rich text a textové bloky (V2)", ids: ["markdownviewv2", "markdowneditorv2", "callout", "iconslot", "inforowsv2", "textcards"] },
   { id: "shop", title: "E-shop", ids: ["pricetag", "stockbadge", "variantpicker", "shopcart", "ordertimeline", "productcard"] },
+  { id: "admin", title: "Administrace", ids: ["sessionlist", "auditloglist", "versionhistory", "medialibrary", "outboxqueue"] },
   { id: "bezpecnost", title: "Přihlášení a bezpečnost", ids: ["loginform", "forcedpasswordchangeform", "passwordrecoveryform", "passwordstrength", "confirmwithpassword", "editconflictnotice", "cardform", "skiplink", "languagetoggle", "newsletterform"] },
   { id: "hudba", title: "Hudba", ids: ["musicplayer", "miniplayer", "fullscreenplayer", "playerqueue", "musicplayerprovider", "usemusicplayer"] },
   { id: "hooky", title: "Hooky a utility", ids: ["usescrollreveal", "useescape", "uselockbodyscroll", "usetheme", "usehotkey", "usedebounce", "usemediaquery", "uselocalstorage", "usecopytoclipboard", "usedisclosure", "usefocustrap", "floating", "cbbprovider", "cn"] },

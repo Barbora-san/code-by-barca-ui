@@ -325,3 +325,17 @@ export { OrderTimeline } from "./components/shop/OrderTimeline";
 export type { OrderTimelineProps, OrderStep } from "./components/shop/OrderTimeline";
 export { ProductCard } from "./components/shop/ProductCard";
 export type { ProductCardProps } from "./components/shop/ProductCard";
+
+// Administrace: relace, audit, verze obsahu, média, fronta e-mailů
+export { describeUserAgent, lineDiff, formatBytes, formatDateTime } from "./lib/admin";
+export type { DiffOp } from "./lib/admin";
+export { SessionList } from "./components/admin/SessionList";
+export type { SessionListProps, SessionItem, SessionListLabels } from "./components/admin/SessionList";
+export { AuditLogList } from "./components/admin/AuditLogList";
+export type { AuditLogListProps, AuditEntry, AuditLogListLabels } from "./components/admin/AuditLogList";
+export { VersionHistory } from "./components/admin/VersionHistory";
+export type { VersionHistoryProps, ContentVersion, VersionHistoryLabels } from "./components/admin/VersionHistory";
+export { MediaLibrary } from "./components/admin/MediaLibrary";
+export type { MediaLibraryProps, MediaItem, MediaLibraryLabels } from "./components/admin/MediaLibrary";
+export { OutboxQueue } from "./components/admin/OutboxQueue";
+export type { OutboxQueueProps, OutboxItem, OutboxStatus, OutboxQueueLabels } from "./components/admin/OutboxQueue";
